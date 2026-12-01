@@ -133,6 +133,7 @@ public abstract class Enemy : characters
             killer.AddXP(_xpReward);
         }
         Debug.Log("El killer es: " + killer);
+
         GetComponent<NetworkObject>().Despawn(true);//Se destruye el item.
     }
     /*public virtual void Die()
