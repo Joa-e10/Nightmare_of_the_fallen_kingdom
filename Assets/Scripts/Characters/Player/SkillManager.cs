@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 public class SkillManager : MonoBehaviour
 {
-    [SerializeField] private SkillData[] _listSkill = new SkillData[2];
+    [SerializeField] private List<SkillData> _listSkill = new List<SkillData>();
     [SerializeField] private PlayerInput _playerInput;
     [SerializeField] private Transform _originSkill;
     [SerializeField] private Animator _animator;
@@ -24,6 +24,10 @@ public class SkillManager : MonoBehaviour
         _player = GetComponent<Player>();
     }
 
+    public void AddSkill(SkillData newSkill) 
+    {
+        _listSkill.Add(newSkill);
+    }
     private void OnUseSkill1(InputValue input)
     {
         if (input.isPressed && inCooldownQ == false)

@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
 public abstract class Item : NetworkBehaviour
@@ -16,6 +17,8 @@ public abstract class Item : NetworkBehaviour
     //Atributos
     protected int _amountItem = 1;
     protected string _nameItem;
+
+    public static event Action<string> OnReturnTragetId;
 
     public override void OnNetworkSpawn()
     {
@@ -42,6 +45,7 @@ public abstract class Item : NetworkBehaviour
     public void collected() //Metodo que permite que se recolecte el item.
     {
       DespawnItem();
+      OnReturnTragetId?.Invoke(tag);
     }
 
     [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
@@ -54,7 +58,7 @@ public abstract class Item : NetworkBehaviour
 
     private void DespawnItem()
     {
-      _inInventory = _playerInventory.GetItemSaved(); //Tomamos el valor del "_inInventory" proveniente del Player
+      _inInventory = _player.GetItemSaved(); //Tomamos el valor del "_inInventory" proveniente del Player
       if (_inInventory == true) // Si "_inInventory" es verdadero.
       {
           Debug.Log("Lo has recogido!");

@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class Player : characters
 {
+    private bool _slotsFull;
+    private bool _inInventory;
     public float heightLimit;
     private int _fallDamage = 2;
     //ATRIBUTOS
@@ -66,6 +68,15 @@ public class Player : characters
         _hud = GetComponent<Inventory>();
         _characterController = GetComponent<CharacterController>();
         _currentHealth = 100;
+    }
+
+    void OnEnable()
+    {
+        Inventory.OnInventory += SetItemSaved;
+    }
+    void OnDisable()
+    {
+        Inventory.OnInventory -= SetItemSaved;
     }
 
     public override void OnNetworkSpawn()
@@ -147,7 +158,8 @@ public class Player : characters
         Debug.Log("Valor del input: " + inputValue);
         if (inputValue.isPressed && _currentItem != null)// Si el inputValue esta siendo presionado y si "_currentIten" es verdadero.
         {
-                _hud.AddItem(_currentItemData, _currentItem.getItemQuantity());
+            _hud.AddItem(_currentItemData, _currentItem.getItemQuantity());
+            pickUpServerRpc();
         }
         else 
         {
@@ -155,6 +167,21 @@ public class Player : characters
         }
 
         
+    }
+    [ServerRpc]
+    private void pickUpServerRpc()
+    {
+      _currentItem.collected(); //Llamamos al metodo "collected" del objeto con el que esta colisionando
+    }
+
+    public bool GetItemSaved()//Metodo GET para enviar el valor de "_inInventory"
+    {
+        return _inInventory;
+    }
+
+    public void SetItemSaved(bool newState)//Metodo SET para actualizar el estado de "_inInventory"
+    {
+       _inInventory = newState;
     }
 
     private void OnTriggerEnter(Collider other) //Metodo con el que verificamos la colision de entrada.

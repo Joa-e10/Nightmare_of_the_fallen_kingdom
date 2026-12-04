@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Grapes_01 1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5559c4961259d8d468226d4c46b34552, type: 3}
+      propertyPath: m_TagString
+      value: Grapes_Rec
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -83,7 +87,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1026153593
+  GlobalObjectIdHash: 2817203412
   InScenePlacedSourceGlobalObjectIdHash: 2817203412
   DeferredDespawnTick: 0
   Ownership: 1

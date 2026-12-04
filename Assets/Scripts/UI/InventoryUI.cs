@@ -104,8 +104,4 @@ public class InventoryUI : PanelUI
             _inventoryLimitObject.SetActive(false);
         }
     }
-
-     void Update()
-    {
-    }
 }

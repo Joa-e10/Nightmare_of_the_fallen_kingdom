@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Llave_piedra_grande
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 60562035b6cdc9c4ba4b378010290a25, type: 3}
+      propertyPath: m_TagString
+      value: StoneKey_Rec
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -83,7 +87,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1882370593
+  GlobalObjectIdHash: 3258754395
   InScenePlacedSourceGlobalObjectIdHash: 3258754395
   DeferredDespawnTick: 0
   Ownership: 1

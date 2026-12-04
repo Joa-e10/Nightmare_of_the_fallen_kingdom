@@ -1477,7 +1477,7 @@ PrefabInstance:
       addedObject: {fileID: 2339993667729236218}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7235451495951123831}
+      addedObject: {fileID: 596911782161915846}
   m_SourcePrefab: {fileID: 100100000, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
 --- !u!4 &173708413909886583 stripped
 Transform:
@@ -1687,7 +1687,7 @@ MonoBehaviour:
   _inventoryUI: {fileID: 0}
   _itemSelected: {fileID: 0}
   _currentItemData: {fileID: 0}
-  _limitSlots: 10
+  _limitSlots: 3
   _limitStack: 5
   _player: {fileID: 7539766411338739166}
   _listEquiped: []
@@ -1756,7 +1756,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658354909336845517}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17d2b3518b67a9c46873f481f3446a48, type: 3}
   m_Name: 
@@ -1773,7 +1773,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658354909336845517}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3288bb07488856745beeef914dc4ac33, type: 3}
   m_Name: 
@@ -1781,7 +1781,7 @@ MonoBehaviour:
   data: {fileID: 0}
   currentProgress: 0
   isCompleted: 0
---- !u!114 &7235451495951123831
+--- !u!114 &596911782161915846
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1790,33 +1790,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 658354909336845517}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Script: {fileID: 11500000, guid: 454e9b5eefcda3545bde74310c89c145, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
-  ShowTopMostFoldoutHeaderGroup: 1
-  NetworkAnimatorExpanded: 0
-  AuthorityMode: 1
-  m_Animator: {fileID: 6322844907135265445}
-  TransitionStateInfoList: []
-  AnimatorParameterEntries:
-    ParameterEntries:
-    - name: isAttacking
-      NameHash: 973584577
-      Synchronize: 1
-      ParameterType: 9
-    - name: inSpecialAttack
-      NameHash: 2126113893
-      Synchronize: 1
-      ParameterType: 9
-    - name: isDie
-      NameHash: -704737930
-      Synchronize: 1
-      ParameterType: 4
-    - name: isMove
-      NameHash: 1308828276
-      Synchronize: 1
-      ParameterType: 4
-  AnimatorParametersExpanded: 0
+  m_EditorClassIdentifier: Assembly-CSharp::QuestsManager
+  _skillManager: {fileID: 2355460641367556261}
+  _inventory: {fileID: 2837119296979327824}
+  _playerQuests:
+  - {fileID: 11400000, guid: a14c458bde8c44349ba20638f33e0c48, type: 2}
+  - {fileID: 11400000, guid: d1f936c6bcd952d4ebb16eda80eb52f6, type: 2}
 --- !u!4 &2235465650789763412 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7285025709699086136, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}

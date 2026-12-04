@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -13,11 +14,12 @@ public class Inventory : NetworkBehaviour
     private bool _slotsFull;
     public int _limitSlots;
     public int _limitStack;
-    private bool _inInventory;
     [SerializeField] private Player _player;
     private GameObject _itemPrefab;
     [SerializeField] private List<string> _listEquiped = new List<string>();
-   // private GameObject _itemEquiped;
+    // private GameObject _itemEquiped;
+
+    public static event Action<bool> OnInventory;
     public override void OnNetworkSpawn()
     {
             _inventoryUI = GameObject.Find("BackgroundInventory").GetComponent<InventoryUI>();
@@ -57,11 +59,6 @@ public class Inventory : NetworkBehaviour
     {
         _currentItem = currentItem;
     }
-
-    public bool GetItemSaved()//Metodo GET para enviar el valor de "_inInventory"
-    {
-        return _inInventory;
-    }
     public void AddItem(ItemData itemName, int itemAmount) 
     {
         if (itemName == null) return;
@@ -79,7 +76,7 @@ public class Inventory : NetworkBehaviour
                 _inventory.Add(itemName, itemAmount);
                 Debug.Log("Agrega item nuevo");
             }
-            pickUpServerRpc();
+            OnInventory?.Invoke(true);
         }
         else if (_inventory.ContainsKey(itemName))
         {
@@ -87,22 +84,15 @@ public class Inventory : NetworkBehaviour
             {
                 _inventory[itemName] += itemAmount;
                 Debug.Log("Suma cantidad a un item existente");
-                pickUpServerRpc();
+                OnInventory?.Invoke(true);
             }
         }
         else 
         {
             Debug.Log("INVENTARIO LLENO PAAA");
-            _inInventory = false;
+            OnInventory?.Invoke(false);
         }
         _inventoryUI.RefreshPanel_UI();
-    }
-
-    [ServerRpc]
-    private void pickUpServerRpc()
-    {
-        _inInventory = true;
-        _currentItem.collected(); //Llamamos al metodo "collected" del objeto con el que esta colisionando
     }
 
     public void SetItemSelected(GameObject currentItem)

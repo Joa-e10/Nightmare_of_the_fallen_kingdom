@@ -6,6 +6,14 @@ TagManager:
   tags:
   - Potion
   - Armor
+  - IronSword_Rec
+  - IronHelmet_Rec
+  - Apple_Rec
+  - FruitJuice_Rec
+  - Potion_Rec
+  - Grapes_Rec
+  - Banana_Rec
+  - StoneKey_Rec
   layers:
   - Default
   - TransparentFX
