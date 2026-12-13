@@ -16,7 +16,13 @@ MonoBehaviour:
   title: Salva la aldea
   type: 0
   ObjectivesQuests:
-  - TargetId: EnemyEyeGreen
+  - parentId: 1
+    TargetId: EnemyEyeGreen
     Amount: 2
-  - TargetId: EnemyEyeRed
+  - parentId: 1
+    TargetId: EnemyEyeRed
     Amount: 2
+  rewardType: 0
+  skillReward: {fileID: 0}
+  itemReward: {fileID: 0}
+  amountReward: 0

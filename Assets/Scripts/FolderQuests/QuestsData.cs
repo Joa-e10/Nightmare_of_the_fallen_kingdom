@@ -5,6 +5,7 @@ using UnityEngine;
 [Serializable]
 public class Objective
 {
+    public int parentId;
     public string TargetId;
     public int Amount;
 }

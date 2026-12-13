@@ -12,8 +12,8 @@ public class PanelHudUI : PanelUI
     [SerializeField] private TextMeshProUGUI _level;
     [SerializeField] private Transform _questContainer;
     [SerializeField] private GameObject _questPrefab;
-    public List<QuestData> _listOfQuest = new List<QuestData>();
-    public QuestManager _questManager;
+    public List<QuestsData> _listOfQuest = new List<QuestsData>();
+    public QuestsManager _questManager;
     public LevelManager _levelManager;
     public int _previousLevel = 0;
     private void RefreshHealthBar()
@@ -54,20 +54,19 @@ public class PanelHudUI : PanelUI
         {
             Destroy(t.gameObject);
         }
-         _questManager = _player.GetComponent<QuestManager>();
-        _listOfQuest = _questManager.GetListQuest();
+         _questManager = _player.GetComponent<QuestsManager>();
+        //_listOfQuest = _questManager.GetListQuest();
 
 
-        foreach (QuestData quest in _listOfQuest)
+        foreach (QuestsData quest in _listOfQuest)
         {
-            SlotUI slotQuest;
+            GameObject _newSlot = Instantiate(_questPrefab, _questContainer);
+            SlotQuest_UI slotQuest = _newSlot.GetComponent<SlotQuest_UI>();
 
-               GameObject _newSlot = Instantiate(_questPrefab, _questContainer);
-                slotQuest = _newSlot.GetComponent<SlotUI>();
-
-                slotQuest._textname.text = quest.title;
-            }
+            slotQuest._textTitle.text = quest.title;
+            //slotQuest._textamountActually = 
         }
+    }
 
     void Update()
     {

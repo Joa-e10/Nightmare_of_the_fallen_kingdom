@@ -61,16 +61,16 @@ public abstract class Item : NetworkBehaviour
       _inInventory = _player.GetItemSaved(); //Tomamos el valor del "_inInventory" proveniente del Player
       if (_inInventory == true) // Si "_inInventory" es verdadero.
       {
-          Debug.Log("Lo has recogido!");
+          //Debug.Log("Lo has recogido!");
 
             DespawnServerRpc();
         }
       else
       {
 
-          Debug.Log("No lo agarraste");
+          //Debug.Log("No lo agarraste");
       }
-      Debug.Log($"Local: {NetworkManager.LocalClientId} | " + $"Owner: {NetworkObject.OwnerClientId} | " + $"IsOwner: {IsOwner}");
+     // Debug.Log($"Local: {NetworkManager.LocalClientId} | " + $"Owner: {NetworkObject.OwnerClientId} | " + $"IsOwner: {IsOwner}");
     }
 
     public abstract bool ItemAction(NetworkObject PlayerNet);

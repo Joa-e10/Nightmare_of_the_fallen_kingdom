@@ -7,72 +7,110 @@ public class QuestsManager : MonoBehaviour
     [SerializeField] private SkillManager _skillManager;
     [SerializeField] private Inventory _inventory;
 
-    private Dictionary<string, int> _objectiveActually = new Dictionary<string, int>();
-    private bool _isComplete;
-    int objectivesComplete = 0;
+    private Dictionary<string, int> _currentObjectives = new Dictionary<string, int>();
+    private Dictionary<string, int> _currentObjectivesAuxiliar = new Dictionary<string, int>();
+    public List<Objective> _objectivesActually = new List<Objective>();
+    public List<QuestsData> _questsCompletes = new List<QuestsData>();
+   // int objectivesComplete = 0;
 
     public static event Action<QuestsData> OnMissionComplete;
 
     void OnEnable()
     {
-        Item.OnReturnTragetId += confirmObjectives;
+        Item.OnReturnTragetId += SearchObjectives;
         QuestsManager.OnMissionComplete += CollectionOfRewards;
     }
     void OnDisable()
     {
-        Item.OnReturnTragetId -= confirmObjectives;
+        Item.OnReturnTragetId -= SearchObjectives;
         QuestsManager.OnMissionComplete -= CollectionOfRewards;
     }
 
     [SerializeField] private List<QuestsData> _playerQuests = new List<QuestsData>();
-    public void confirmObjectives(string targetId)
+
+    public void SearchObjectives(string targetId) //Obtenemos el "targetId" del objeto recolectado
     {
-        QuestsData actuallyQuest = _playerQuests[0];
+        QuestsData completeQuest = null;
 
-        foreach (Objective _objectiveQuest in actuallyQuest.ObjectivesQuests)
+        foreach (QuestsData actuallyQuest in _playerQuests) //Recorremos todas las misiones pendientes
         {
-            if (!_objectiveActually.ContainsKey(_objectiveQuest.TargetId))
-            {
-                _objectiveActually.Add(_objectiveQuest.TargetId, 0);
-                //Debug.Log("Se registro un nuevo item");
-            }
 
-            if (targetId == _objectiveQuest.TargetId)
-            {
-                _objectiveActually[targetId]++;
-               // Debug.Log("Se recolecto un item mas");
+            completeQuest = actuallyQuest;
 
-                foreach (KeyValuePair<string, int> targetObjective in _objectiveActually)
+            //Debug.Log("Buscamos objetivos actual");
+            foreach (Objective _objectiveQuest in actuallyQuest.ObjectivesQuests) //Dentro de cada misiion recorremos sus objetivos para completarlas
+            {
+                if (!_currentObjectives.ContainsKey(_objectiveQuest.TargetId))
                 {
-                    if (targetId == targetObjective.Key) 
+                    _currentObjectivesAuxiliar.Add(_objectiveQuest.TargetId, 0);
+                }
+                AddCurrentObjectives();
+                _currentObjectivesAuxiliar.Clear();
+
+                if (_objectiveQuest.TargetId == targetId && _currentObjectives.ContainsKey(targetId))
                     {
-                        if (targetObjective.Value != _objectiveQuest.Amount)
-                        {
-                            Debug.Log("No coincioden los montos, por ende no vamos a seguir contandolo para la mision");
-                        }
-                        else
-                        {
-                            objectivesComplete++;
-                            Debug.Log("Se completo un objetivo");
-                        }
+                        _currentObjectives[targetId]++;
+                        CheckMissionProgress(completeQuest);
+                        Debug.Log($"Se le suma la cantidad a {targetId}. Cantidad: {_currentObjectives[targetId]}");
+
                     }
+            }
+        }
+    }
+    public void CheckMissionProgress(QuestsData actuallyQuest)
+    {
+        int objectivesComplete = 0;
+
+        foreach (Objective objectivesQuest in actuallyQuest.ObjectivesQuests)
+        {
+            foreach (KeyValuePair<string, int> objectiveInProgress in _currentObjectives)
+            {
+                if (objectivesQuest.TargetId == objectiveInProgress.Key)
+                {
+                    Debug.Log($"{objectivesQuest.TargetId} coincide en la busqueda");
+
+                    if (objectiveInProgress.Value >= objectivesQuest.Amount)
+                    {
+                        objectivesComplete++;
+                        Debug.Log($"Se le suma la cantidad a los objetivos: {objectivesComplete}");
+                    }
+                    else
+                    {
+                        Debug.Log("No alcanza al valor para completarla");
+                    }
+                }
+                else 
+                {
+                    Debug.Log($"{objectivesQuest.TargetId} NO coincide en la busqueda");
                 }
             }
         }
 
-        if (objectivesComplete >= _objectiveActually.Count) 
+        if (objectivesComplete == actuallyQuest.ObjectivesQuests.Count)
         {
-            Debug.Log("Se completo la mision");
-            _isComplete = true;
-
-            //OnMissionComplete?.Invoke(actuallyQuest);
-            CollectionOfRewards(actuallyQuest);
-            _playerQuests.Remove(actuallyQuest);
-            //CollectionOfRewards(actuallyQuest);
-
+            Debug.Log("Mision completa, ahora a eliminarla del manager");
+            DeleteMission(actuallyQuest);
         }
     }
 
+    public void AddCurrentObjectives() 
+    {
+        if (_currentObjectivesAuxiliar.Count != 0) 
+        {
+            foreach (KeyValuePair<string, int> objectiveAdd in _currentObjectivesAuxiliar) 
+            {
+                _currentObjectives.Add(objectiveAdd.Key, 0);
+            }
+        }
+    }
+
+    public void DeleteMission(QuestsData questComplete) 
+    {
+        if (questComplete == null) return;
+
+          CollectionOfRewards(questComplete);
+          _playerQuests.Remove(questComplete);
+    }
     public void CollectionOfRewards(QuestsData actuallyQuest) 
     {
         switch (actuallyQuest.rewardType) 
@@ -92,7 +130,7 @@ public class QuestsManager : MonoBehaviour
     }
     void Update()
     {
-        Debug.Log("HAY " + _objectiveActually.Count + " DE OBJETIVOS y COMPLETADOS " + objectivesComplete);
+       //Debug.Log("HAY " + _objectiveActually.Count + " DE OBJETIVOS y COMPLETADOS " + objectivesComplete);
         /*foreach(KeyValuePair<string, int> requisito in _objectiveActually) 
         {
             Debug.Log("Tenemos: "+requisito.Key+ " con: "+requisito.Value);

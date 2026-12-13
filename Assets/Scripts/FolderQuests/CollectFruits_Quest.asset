@@ -16,9 +16,11 @@ MonoBehaviour:
   title: Recolectar frutas
   type: 1
   ObjectivesQuests:
-  - TargetId: Apple_Rec
+  - parentId: 2
+    TargetId: Apple_Rec
     Amount: 2
-  - TargetId: Banana_Rec
+  - parentId: 2
+    TargetId: Banana_Rec
     Amount: 3
   rewardType: 0
   skillReward: {fileID: 11400000, guid: 03bec5d7d22bd5f4eb2151c973dcac33, type: 2}

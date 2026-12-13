@@ -37,7 +37,7 @@ public class Inventory : NetworkBehaviour
 
     public void CheckInventorySlots(int slotsActually) 
     {
-        Debug.Log("Slots Actually: "+slotsActually);
+        //Debug.Log("Slots Actually: "+slotsActually);
 
         if (slotsActually >= _limitSlots)
         {
@@ -47,7 +47,7 @@ public class Inventory : NetworkBehaviour
         {
             _slotsFull = false;
         }
-        Debug.Log("Bool de Slots: " + _slotsFull);
+        //Debug.Log("Bool de Slots: " + _slotsFull);
     }
 
     public bool GetSlotsFull() 
@@ -68,13 +68,13 @@ public class Inventory : NetworkBehaviour
             if (_inventory.ContainsKey(itemName))
             {
                 _inventory[itemName] += itemAmount;
-                Debug.Log("Suma cantidad a un item existente");
+               // Debug.Log("Suma cantidad a un item existente");
             }
             // Si no existe, lo agregamos como nuevo
             else
             {
                 _inventory.Add(itemName, itemAmount);
-                Debug.Log("Agrega item nuevo");
+                //Debug.Log("Agrega item nuevo");
             }
             OnInventory?.Invoke(true);
         }
@@ -83,7 +83,7 @@ public class Inventory : NetworkBehaviour
             if (itemName._type != ItemData.ItemType.equippable && _inventory[itemName] < _limitStack)
             {
                 _inventory[itemName] += itemAmount;
-                Debug.Log("Suma cantidad a un item existente");
+                //Debug.Log("Suma cantidad a un item existente");
                 OnInventory?.Invoke(true);
             }
         }
@@ -106,11 +106,11 @@ public class Inventory : NetworkBehaviour
 
         if (_inventory.ContainsKey(itemName))
         {
-            Debug.Log("Cantidad antes: " + _inventory[itemName]);
+            //Debug.Log("Cantidad antes: " + _inventory[itemName]);
 
             _inventory[itemName] -= itemAmount;
 
-            Debug.Log("Cantidad después: " + _inventory[itemName]);
+            //Debug.Log("Cantidad después: " + _inventory[itemName]);
 
             if (_inventory[itemName] <= 0)
             {
