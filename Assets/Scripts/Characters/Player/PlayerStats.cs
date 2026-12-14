@@ -8,7 +8,7 @@ public class PlayerStats : MonoBehaviour
     public static PlayerStats Instance;
 
     [Header("Referencias")]
-    [SerializeField] private LevelManager levelManager;
+    [SerializeField] private PlayerLevel levelManager;
 
     [Header("Incremento por Punto (SK)")]
     [SerializeField] private int attackPerPoint = 1;
@@ -19,8 +19,10 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private int baseAttack = 10;
     [SerializeField] private int baseMana = 10;
     [SerializeField] private int baseDefense = 10;
+
     private int _skillpointplayer = 0;
-    public event Action OnStatsChanged;
+
+    public static event Action OnStatsChanged;
 
     private bool _isEndBuff = false;
 
@@ -43,15 +45,15 @@ public class PlayerStats : MonoBehaviour
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
 
-        ResetStats();
+        //ResetStats();
     }
 
     private void OnEnable()
     {
         if (levelManager != null)
         {
-            levelManager.OnSkillPointsChanged += HandleSkillPointsChanged;
-            levelManager.OnLevelUp += HandleLevelUp;
+            PlayerLevel.OnSkillPointsChanged += AddSkillPoint;
+            PlayerLevel.OnLevelUp += HandleLevelUp;
         }
     }
 
@@ -60,14 +62,24 @@ public class PlayerStats : MonoBehaviour
     {
         if (levelManager != null)
         {
-            levelManager.OnSkillPointsChanged -= HandleSkillPointsChanged;
-            levelManager.OnLevelUp -= HandleLevelUp;
+            PlayerLevel.OnSkillPointsChanged -= AddSkillPoint;
+            PlayerLevel.OnLevelUp -= HandleLevelUp;
         }
     }
 
-    public void SetSkillPoint(int newvalue)
+    public void AddSkillPoint(int newvalue)
     {
         _skillpointplayer += newvalue;
+    }
+
+    public void ConsumeSkillPoint() 
+    {
+        _skillpointplayer --;
+    }
+
+    public int GetSkillPoints() 
+    {
+        return _skillpointplayer;
     }
 
     private void HandleLevelUp(int newLevel)
@@ -75,10 +87,10 @@ public class PlayerStats : MonoBehaviour
         OnStatsChanged?.Invoke();
     }
 
-    private void HandleSkillPointsChanged(int newSkillPointsAmount)
+    /*private void HandleSkillPointsChanged(int newSkillPointsAmount)
     {
         OnStatsChanged?.Invoke();
-    }
+    }*/
 
     public void AddUnassignedPoint(int amount)
     {
@@ -88,7 +100,7 @@ public class PlayerStats : MonoBehaviour
             return;
         }
 
-        levelManager.AddSkillPoints(amount);
+        AddSkillPoint(amount);
         OnStatsChanged?.Invoke();
     }
 
@@ -100,7 +112,7 @@ public class PlayerStats : MonoBehaviour
             return false;
         }
 
-        if (levelManager.availableSkillPoints <= 0)
+        if (_skillpointplayer <= 0)
         {
             Debug.LogWarning("No tienes puntos de skill (SK) disponibles.");
             return false;
@@ -131,7 +143,7 @@ public class PlayerStats : MonoBehaviour
                 return false;
         }
 
-        levelManager.ConsumeSkillPoint();
+        ConsumeSkillPoint();
         OnStatsChanged?.Invoke();
         Debug.Log($"Estadística {statName} mejorada con éxito.");
         return true;
@@ -154,22 +166,22 @@ public class PlayerStats : MonoBehaviour
 
         if (!_isEndBuff)
         {
-            _isEndBuff = true;
-            _attributes[nameAttribute] += afterValue;
-            OnStatsChanged?.Invoke();
             StartCoroutine(BuffTime(nameAttribute, afterValue));
+            Debug.Log("Tenemos buff activo");
         }
         else
         {
             _attributes[nameAttribute] -= afterValue;
             _isEndBuff = false;
-            OnStatsChanged?.Invoke();
+            Debug.Log("Se acaba de restaurar el buff");
         }
+        OnStatsChanged?.Invoke();
     }
 
     private IEnumerator BuffTime(string nameAttribute, int afterValue)
     {
         yield return new WaitForSeconds(3f);
+        _isEndBuff = true;
         Debug.Log("Pasaron los 3 seg de buff");
         BuffAttributes(nameAttribute, afterValue);
     }
@@ -209,4 +221,12 @@ public class PlayerStats : MonoBehaviour
     {
         ResetStats();
     }
+     void Update()
+     {
+        Debug.Log("JOSE");
+        foreach (KeyValuePair<string, int> attribute in _attributes)
+        {
+            Debug.Log("Atributos: "+attribute.Key+" Valor: "+attribute.Value);
+        }
+     }
 }

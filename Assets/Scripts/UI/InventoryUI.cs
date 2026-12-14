@@ -16,6 +16,8 @@ public class InventoryUI : PanelUI
     [SerializeField]private GameObject _slotPrefab;
     [SerializeField]private Transform _inventoryLimit;
     [SerializeField] private GameObject _inventoryLimitObject;
+    [SerializeField] private GameObject _statsWindow;
+    [SerializeField] private StatsPanelUI _statsWindowComponent;
     [SerializeField]private Image _backgroundInventory;
     private GameObject  _newSlot;
     [SerializeField] private GameObject _ItemSelected;
@@ -45,6 +47,9 @@ public class InventoryUI : PanelUI
         _inventory = _playerInventory.GetPlayerInventory();
         _DropButtonComponent.onClick.RemoveListener(_playerInventory.DropItem);
         _DropButtonComponent.onClick.AddListener(_playerInventory.DropItem);
+
+        _statsWindowComponent.RefreshPanel_UI();
+
         foreach (Transform t in _inventoryLimit)
         {
             Destroy(t.gameObject);
@@ -97,11 +102,13 @@ public class InventoryUI : PanelUI
         {
             _inventoryDropB.SetActive(true);
             _inventoryLimitObject.SetActive(true);
+            _statsWindow.SetActive(true);
         }
         else 
         {
             _inventoryDropB.SetActive(false);
             _inventoryLimitObject.SetActive(false);
+            _statsWindow.SetActive(false);
         }
     }
 }

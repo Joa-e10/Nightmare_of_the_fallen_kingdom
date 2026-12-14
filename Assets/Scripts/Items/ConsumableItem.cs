@@ -12,6 +12,8 @@ public class ConsumableItem : Item
 
         Player PlayerP = PlayerNet.GetComponent<Player>();
         Inventory _playerInventory = PlayerNet.GetComponent<Inventory>();
+        PlayerStats _playerStats = PlayerNet.GetComponent<PlayerStats>();
+
         if (_consumableData._type.ToString() == "Regenerate")
         {
 
@@ -31,14 +33,24 @@ public class ConsumableItem : Item
         }
         else 
         {
-            if (PlayerP.GetAttributes().ContainsKey(_consumableData.attributeType.ToString()))
+
+            if (_playerStats != null && _playerStats.GetAttributes().ContainsKey(_consumableData.attributeType.ToString()))
+            {
+                _playerStats.UpgradeAttributes(_consumableData.attributeType.ToString(), _consumableData.amount);
+                _playerStats.BuffAttributes(_consumableData.attributeType.ToString(), _consumableData.amount);
+                Debug.Log("Suma la cantidad de: " + _consumableData.amount + " cantidad a: " + _consumableData.attributeType.ToString());
+                _playerInventory.UpdateItem(_itemData, 1);
+            }
+
+
+            /*if (PlayerP.GetAttributes().ContainsKey(_consumableData.attributeType.ToString()))
             {
                 PlayerP.UpgradeAttributes(_consumableData.attributeType.ToString(), _consumableData.amount);
 
                 PlayerP.BuffAttributes(_consumableData.attributeType.ToString(), _consumableData.amount);
                 Debug.Log("Suma la cantidad de: "+ _consumableData.amount + " cantidad a: "+ _consumableData.attributeType.ToString());
                 _playerInventory.UpdateItem(_itemData, 1);
-            }
+            }*/
             return true;
         }
     }

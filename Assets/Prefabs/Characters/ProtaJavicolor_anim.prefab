@@ -277,8 +277,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8833699622829613106}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.095630825, y: -0.8858406, z: -0.2106139, w: -0.40222254}
-  m_LocalPosition: {x: -1.882225, y: 0.099998474, z: 1.6453552}
+  m_LocalRotation: {x: 0.101801455, y: -0.8735911, z: -0.20770131, w: -0.42817664}
+  m_LocalPosition: {x: -1.9759827, y: 0.099998474, z: 1.5314941}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -361,7 +361,7 @@ MonoBehaviour:
     SplineCurvature: 0.5
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: -48.841354
+    Value: -52.22228
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -1471,13 +1471,13 @@ PrefabInstance:
       addedObject: {fileID: 6322844907135265445}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2350524876015975478}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2339993667729236218}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 596911782161915846}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 856280142739524098}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2443251382543575239}
   m_SourcePrefab: {fileID: 100100000, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
 --- !u!4 &173708413909886583 stripped
 Transform:
@@ -1636,6 +1636,7 @@ MonoBehaviour:
   _isDie: 0
   _speed: 7
   _currentHealth: 100
+  _xpReward: 20
   heightLimit: 0
   _currentItemData: {fileID: 0}
   _currentItem: {fileID: 0}
@@ -1646,8 +1647,6 @@ MonoBehaviour:
   _weaponMelee: {fileID: 0}
   _cam: {fileID: 8833699622829613106}
   levelManager: {fileID: 11400000, guid: 52d85933e8a0fd049ab8443cfeacc6aa, type: 2}
-  currentLevel: 1
-  currentXP: 0
   _animator: {fileID: 6322844907135265445}
   _respawnPoint: {fileID: 4343794240875980370, guid: 845018eea2ae6cc47aef1b70f640728e, type: 3}
 --- !u!114 &6203047840639134802
@@ -1749,38 +1748,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2350524876015975478
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 658354909336845517}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17d2b3518b67a9c46873f481f3446a48, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestManager
-  availableTestQuests:
-  - {fileID: 11400000, guid: 06b84c0cd1e8e1a42afef10794c7ed7d, type: 2}
-  - {fileID: 11400000, guid: d38f4cae8bdba924895f06b99cfc1ea5, type: 2}
-  trackerContainer: {fileID: 0}
-  trackerItemPrefab: {fileID: 0}
---- !u!114 &2339993667729236218
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 658354909336845517}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3288bb07488856745beeef914dc4ac33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestInstance
-  data: {fileID: 0}
-  currentProgress: 0
-  isCompleted: 0
 --- !u!114 &596911782161915846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1795,9 +1762,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestsManager
   _skillManager: {fileID: 2355460641367556261}
   _inventory: {fileID: 2837119296979327824}
+  _objectivesActually: []
+  _questsCompletes: []
   _playerQuests:
   - {fileID: 11400000, guid: a14c458bde8c44349ba20638f33e0c48, type: 2}
   - {fileID: 11400000, guid: d1f936c6bcd952d4ebb16eda80eb52f6, type: 2}
+--- !u!114 &856280142739524098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658354909336845517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8e651a175d17034087a44c66bc4f1e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  levelManager: {fileID: 2443251382543575239}
+  attackPerPoint: 1
+  manaPerPoint: 1
+  defensePerPoint: 1
+  baseAttack: 10
+  baseMana: 10
+  baseDefense: 10
+--- !u!114 &2443251382543575239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658354909336845517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6146c92cd0daf04b8b2b1dc26230178, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLevel
+  _levelManager: {fileID: 11400000, guid: 52d85933e8a0fd049ab8443cfeacc6aa, type: 2}
+  currentLevel: 1
+  currentXP: 0
+  availableSkillPoints: 0
 --- !u!4 &2235465650789763412 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7285025709699086136, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}

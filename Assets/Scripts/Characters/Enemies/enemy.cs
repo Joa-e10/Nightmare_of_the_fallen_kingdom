@@ -31,10 +31,6 @@ public abstract class Enemy : characters
     protected RaycastHit _hit;
     public LayerMask hitLayer;
 
-    //Level System
-    [Header("Exp Reward")]
-    [SerializeField] protected int _xpReward = 20;
-
     public abstract void MoveEnemy(); //Movimiento del enemigo.
     protected void SetAttacking()
     {
@@ -120,11 +116,11 @@ public abstract class Enemy : characters
 
     protected override void Die()
     {
-        Player killer = null;
+        PlayerLevel killer = null;
         // Si no se especificó un jugador, intentamos obtener el script del último objetivo enfocado
         if (killer == null && _newTarget != null)
         {
-            killer = _newTarget.GetComponent<Player>();
+            killer = _newTarget.GetComponent<PlayerLevel>();
         }
 
         // Le otorgamos la XP al jugador si se encontró
@@ -136,21 +132,4 @@ public abstract class Enemy : characters
 
         GetComponent<NetworkObject>().Despawn(true);//Se destruye el item.
     }
-    /*public virtual void Die()
-    {
-        Player killer = null;
-        // Si no se especificó un jugador, intentamos obtener el script del último objetivo enfocado
-        if (killer == null && _newTarget != null)
-        {
-            killer = _newTarget.GetComponent<Player>();
-        }
-
-        // Le otorgamos la XP al jugador si se encontró
-        if (killer != null)
-        {
-            killer.AddXP(_xpReward);
-        }
-        Debug.Log("El killer es: "+killer);
-        GetComponent<NetworkObject>().Despawn(true);//Se destruye el item.
-    }*/
 }

@@ -13,6 +13,11 @@ public abstract class characters : NetworkBehaviour, IDamageable
     [SerializeField] protected int _currentHealth = 100; // Permite controlar la vida del player.
 
     public static event Action<string> OnReturnCharacterTag;
+    public static event Action<int> OnReturnExp;
+
+    [Header("Exp Reward")]
+    [SerializeField] protected int _xpReward = 20;
+
     public void SetDamaged()
     {
         _isDamaged = false;
@@ -49,6 +54,7 @@ public abstract class characters : NetworkBehaviour, IDamageable
         if (_currentHealth <= 0) // Cuando la vida menor o igual a cero morimos.
         {
             OnReturnCharacterTag?.Invoke(tag);
+            OnReturnExp?.Invoke(_xpReward);
             _isDie = true;
         }
     }

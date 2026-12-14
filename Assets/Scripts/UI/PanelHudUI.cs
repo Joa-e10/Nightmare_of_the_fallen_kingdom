@@ -14,7 +14,7 @@ public class PanelHudUI : PanelUI
     [SerializeField] private GameObject _questPrefab;
     public List<QuestsData> _listOfQuest = new List<QuestsData>();
     private QuestsManager _questManager;
-    public LevelManager _levelManager;
+    public PlayerLevel _levelManager;
     public int _previousLevel = 0;
 
     private int _completeObjective;
@@ -35,15 +35,15 @@ public class PanelHudUI : PanelUI
     }
     private void RefreshexpBar()
     {
-       _level.text = _player.currentLevel.ToString();
+       _level.text = _levelManager.currentLevel.ToString();
 
-        if (_player.currentLevel == _previousLevel)
+        if (_levelManager.currentLevel == _previousLevel)
         {
-            _expBar.value = _player.currentXP;
+            _expBar.value = _levelManager.currentXP;
         }
         else 
         {
-            _previousLevel = _player.currentLevel;
+            _previousLevel = _levelManager.currentLevel;
             _expBar.value = 0;
         }
     }
@@ -55,7 +55,7 @@ public class PanelHudUI : PanelUI
         {
             _player = _playerObject.GetComponent<Player>();
             _questManager = _playerObject.GetComponent<QuestsManager>();
-            //_levelManager = _playerObject.GetComponent<LevelManager>();
+            _levelManager = _playerObject.GetComponent<PlayerLevel>();
         }
         RefreshHealthBar();
         RefreshexpBar();

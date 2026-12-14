@@ -15,10 +15,10 @@ MonoBehaviour:
   levels:
   - levelNumber: 1
     requiredXP: 0
-    skillPointsReward: 0
+    skillPointsReward: 4
   - levelNumber: 2
     requiredXP: 50
-    skillPointsReward: 1
+    skillPointsReward: 2
   - levelNumber: 3
     requiredXP: 100
     skillPointsReward: 1
@@ -73,6 +73,6 @@ MonoBehaviour:
   - levelNumber: 20
     requiredXP: 950
     skillPointsReward: 1
-  currentLevel: 1
+  currentLevel: 3
   currentXP: 0
-  availableSkillPoints: 3
+  availableSkillPoints: 0

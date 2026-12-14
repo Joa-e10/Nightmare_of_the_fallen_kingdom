@@ -45,8 +45,6 @@ public class Player : characters
     //Level System
     [Header("Sistema de Niveles")]
     [SerializeField] private LevelManager levelManager;
-    [SerializeField] public int currentLevel = 1;
-    [SerializeField] public int currentXP = 0;
 
     [Header("Animations")]
     [SerializeField] private Animator _animator;
@@ -86,6 +84,11 @@ public class Player : characters
         _playerInput.enabled = IsOwner;
         _cam.SetActive(IsOwner);
         heightLimit = transform.position.y - 5f;
+
+        if (_characterController == null)
+        {
+            _characterController = GetComponent<CharacterController>();
+        }
     }
 
     public override void OnNetworkDespawn() 
@@ -239,7 +242,7 @@ public class Player : characters
     }
 
     //MEJORA DE ATRIBUTOS
-    public void UpgradeAttributes(string nameAttribute, int newValue) 
+    /*public void UpgradeAttributes(string nameAttribute, int newValue) 
     {
         if (_attributes.ContainsKey(nameAttribute)) 
         {
@@ -269,12 +272,12 @@ public class Player : characters
         Debug.Log("Pasaron los 3 seg de buff");
         _isEndBuff = true;
         BuffAttributes(nameAttribute,afterValue);
-    }
+    }*/
 
     /// <summary>
     /// Llama a esta función cuando el jugador mata a un enemigo para sumarle XP.
     /// </summary>
-    public void AddXP(int amount)
+    /*public void AddXP(int amount)
     {
         currentXP += amount;
         CheckLevelUp();
@@ -294,17 +297,11 @@ public class Player : characters
         while (nextLevel != null && currentXP >= nextLevel.requiredXP)
         {
             currentLevel++;
-            OnLevelUp();
+            levelManager.LevelUp();
 
             nextLevel = levelManager.GetLevelData(currentLevel + 1);
         }
-    }
-
-    private void OnLevelUp()
-    {
-        Debug.Log($"¡Felicidades! Subiste al nivel {currentLevel}");
-        
-    }
+    }*/
 
     protected override void Die()
     {

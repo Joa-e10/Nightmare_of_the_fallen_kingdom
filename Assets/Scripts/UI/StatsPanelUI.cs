@@ -17,12 +17,11 @@ public class StatsPanelUI : PanelUI
     [SerializeField] private TextMeshProUGUI _defenseCounterText;
 
     [Header("References")]
-    [SerializeField] private LevelManager _levelManager;
+    [SerializeField] private PlayerLevel _levelManager;
     private PlayerStats _playerStats;
 
     private void OnEnable()
     {
-        ResolvePlayerStats();
         RegisterButtonListeners();
         SubscribeEvents();
 
@@ -33,26 +32,6 @@ public class StatsPanelUI : PanelUI
     private void OnDisable()
     {
         UnsubscribeEvents();
-    }
-
-    private void ResolvePlayerStats()
-    {
-        TakeOwner();
-
-        if (_playerStats == null && _playerObject != null)
-        {
-            _playerStats = _playerObject.GetComponent<PlayerStats>();
-        }
-
-        if (_playerStats == null)
-        {
-            _playerStats = PlayerStats.Instance;
-        }
-
-        if (_playerStats == null)
-        {
-            _playerStats = FindFirstObjectByType<PlayerStats>();
-        }
     }
 
     private void RegisterButtonListeners()
@@ -78,44 +57,33 @@ public class StatsPanelUI : PanelUI
 
     private void SubscribeEvents()
     {
-        if (_levelManager != null)
+        if (_levelManager != null) 
         {
-            _levelManager.OnSkillPointsChanged -= HandlePointsOrLevelChanged;
-            _levelManager.OnSkillPointsChanged += HandlePointsOrLevelChanged;
-
-            _levelManager.OnLevelUp -= HandlePointsOrLevelChanged;
-            _levelManager.OnLevelUp += HandlePointsOrLevelChanged;
+            PlayerLevel.OnSkillPointsChanged += HandlePointsOrLevelChanged;
+            PlayerLevel.OnLevelUp += HandlePointsOrLevelChanged;
         }
 
-        if (_playerStats != null)
-        {
-            _playerStats.OnStatsChanged -= RefreshPanel_UI;
-            _playerStats.OnStatsChanged += RefreshPanel_UI;
-        }
+            PlayerStats.OnStatsChanged += RefreshPanel_UI;
     }
 
     private void UnsubscribeEvents()
     {
-        if (_levelManager != null)
+        if (_levelManager != null) 
         {
-            _levelManager.OnSkillPointsChanged -= HandlePointsOrLevelChanged;
-            _levelManager.OnLevelUp -= HandlePointsOrLevelChanged;
+            PlayerLevel.OnSkillPointsChanged -= HandlePointsOrLevelChanged;
+            PlayerLevel.OnLevelUp -= HandlePointsOrLevelChanged;
         }
 
-        if (_playerStats != null)
-        {
-            _playerStats.OnStatsChanged -= RefreshPanel_UI;
-        }
+            PlayerStats.OnStatsChanged -= RefreshPanel_UI;
     }
 
-    private void HandlePointsOrLevelChanged(int _)
+    private void HandlePointsOrLevelChanged(int amount)
     {
         RefreshPanel_UI();
     }
 
     private void OnUpgradeStatClicked(string statName)
     {
-        ResolvePlayerStats();
 
         if (_playerStats == null)
         {
@@ -131,14 +99,15 @@ public class StatsPanelUI : PanelUI
 
     public override void RefreshPanel_UI()
     {
-        ResolvePlayerStats();
-
-        int availablePoints = _levelManager != null ? _levelManager.availableSkillPoints : 0;
-
-        if (_availablePointsText != null)
+        TakeOwner();
+        if (_playerStats == null) 
         {
-            _availablePointsText.text = availablePoints.ToString();
+            _playerStats = _playerObject.GetComponent<PlayerStats>();
         }
+        //ResolvePlayerStats();
+
+        //int availablePoints = _levelManager != null ? _playerStats.GetSkillPoints() : 0;
+        _availablePointsText.text = _playerStats.GetSkillPoints().ToString();
 
         if (_playerStats != null)
         {
@@ -164,7 +133,7 @@ public class StatsPanelUI : PanelUI
             }
         }
 
-        bool canSpend = availablePoints > 0;
+        bool canSpend = _playerStats.GetSkillPoints() > 0;
         if (_strengthButton != null) _strengthButton.interactable = canSpend;
         if (_manaButton != null) _manaButton.interactable = canSpend;
         if (_defenseButton != null) _defenseButton.interactable = canSpend;
