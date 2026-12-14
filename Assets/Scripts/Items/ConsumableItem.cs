@@ -14,9 +14,8 @@ public class ConsumableItem : Item
         Inventory _playerInventory = PlayerNet.GetComponent<Inventory>();
         PlayerStats _playerStats = PlayerNet.GetComponent<PlayerStats>();
 
-        if (_consumableData._type.ToString() == "Regenerate")
+        if (_consumableData._consumableType.ToString() == "Regenerate")
         {
-
             if (PlayerP.getlives() >= 100)
             {
                 Debug.Log("NO se usa el item");

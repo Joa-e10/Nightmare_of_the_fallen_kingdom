@@ -3,7 +3,7 @@ using UnityEngine;
 public class ConsumableData : ItemData
 {
     public enum consumableType { Regenerate, Buff};
-    public consumableType type;
+    public consumableType _consumableType;
     public int amount;
  public enum Attribute { Attack, Mana, Defense };
     public Attribute attributeType;
