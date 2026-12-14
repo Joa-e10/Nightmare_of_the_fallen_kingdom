@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CollectFruits_Quest
   m_EditorClassIdentifier: Assembly-CSharp::QuestsData
   id: 2
-  title: Recolectar frutas
+  title: RECOLECTA LAS 3 FRUTAS
   type: 1
   ObjectivesQuests:
   - parentId: 2

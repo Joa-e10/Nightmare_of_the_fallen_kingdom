@@ -11,25 +11,32 @@ public class QuestsManager : MonoBehaviour
     private Dictionary<string, int> _currentObjectivesAuxiliar = new Dictionary<string, int>();
     public List<Objective> _objectivesActually = new List<Objective>();
     public List<QuestsData> _questsCompletes = new List<QuestsData>();
-   // int objectivesComplete = 0;
-
+    // int objectivesComplete = 0;
+    [SerializeField] private List<QuestsData> _playerQuests = new List<QuestsData>();
     public static event Action<QuestsData> OnMissionComplete;
+    public static event Action<string, int> OnReturnObjectiveComplete;
 
     void OnEnable()
     {
         Item.OnReturnTragetId += SearchObjectives;
+        characters.OnReturnCharacterTag += SearchObjectives;
         QuestsManager.OnMissionComplete += CollectionOfRewards;
     }
     void OnDisable()
     {
         Item.OnReturnTragetId -= SearchObjectives;
+        characters.OnReturnCharacterTag -= SearchObjectives;
         QuestsManager.OnMissionComplete -= CollectionOfRewards;
     }
 
-    [SerializeField] private List<QuestsData> _playerQuests = new List<QuestsData>();
+    public List<QuestsData> GetListQuest() 
+    {
+        return _playerQuests;
+    }
 
     public void SearchObjectives(string targetId) //Obtenemos el "targetId" del objeto recolectado
     {
+        if (targetId == "Player") return;
         QuestsData completeQuest = null;
 
         foreach (QuestsData actuallyQuest in _playerQuests) //Recorremos todas las misiones pendientes
@@ -72,6 +79,7 @@ public class QuestsManager : MonoBehaviour
                     if (objectiveInProgress.Value >= objectivesQuest.Amount)
                     {
                         objectivesComplete++;
+                        OnReturnObjectiveComplete?.Invoke(objectivesQuest.TargetId, objectivesComplete);
                         Debug.Log($"Se le suma la cantidad a los objetivos: {objectivesComplete}");
                     }
                     else

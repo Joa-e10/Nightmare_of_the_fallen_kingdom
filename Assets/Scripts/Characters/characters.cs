@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.Netcode;
+using System;
 
 public abstract class characters : NetworkBehaviour, IDamageable
 {
@@ -11,6 +12,7 @@ public abstract class characters : NetworkBehaviour, IDamageable
     protected NetworkVariable<int> _maxHealth = new NetworkVariable<int>();
     [SerializeField] protected int _currentHealth = 100; // Permite controlar la vida del player.
 
+    public static event Action<string> OnReturnCharacterTag;
     public void SetDamaged()
     {
         _isDamaged = false;
@@ -46,6 +48,7 @@ public abstract class characters : NetworkBehaviour, IDamageable
         Debug.Log("Vida actual: " + _currentHealth); // Mostramos en consola cuánta vida queda.
         if (_currentHealth <= 0) // Cuando la vida menor o igual a cero morimos.
         {
+            OnReturnCharacterTag?.Invoke(tag);
             _isDie = true;
         }
     }

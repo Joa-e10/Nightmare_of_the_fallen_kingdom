@@ -14,6 +14,11 @@ TagManager:
   - Grapes_Rec
   - Banana_Rec
   - StoneKey_Rec
+  - Golem_Enemy
+  - EyeRed_Enemy
+  - EyeGreen_Enemy
+  - Skeleton_Enemy
+  - SkeletonKing_Enemy
   layers:
   - Default
   - TransparentFX

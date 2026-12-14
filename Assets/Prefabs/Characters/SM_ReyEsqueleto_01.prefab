@@ -83,6 +83,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_ReyEsqueleto_01
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7aec427cad76ee34d946437f754f9906, type: 3}
+      propertyPath: m_TagString
+      value: SkeletonKing_Enemy
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -144,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3878642001
+  GlobalObjectIdHash: 3052309865
   InScenePlacedSourceGlobalObjectIdHash: 3052309865
   DeferredDespawnTick: 0
   Ownership: 1
@@ -170,6 +174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySkeletonKing
   ShowTopMostFoldoutHeaderGroup: 1
+  _isDie: 0
   _speed: 4
   _currentHealth: 100
   ListContactPlayers1: []
@@ -187,6 +192,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   _enemyPrefab: {fileID: 6602634295593373613, guid: 5a5c4c177e92a724a8cee6d49b1210fc, type: 3}
+  _limitSkeletons: 0
 --- !u!195 &9108958356266527799
 NavMeshAgent:
   m_ObjectHideFlags: 0

@@ -13,16 +13,13 @@ MonoBehaviour:
   m_Name: KillEye_Quest
   m_EditorClassIdentifier: Assembly-CSharp::QuestsData
   id: 1
-  title: Salva la aldea
+  title: SALVA LA ALDEA
   type: 0
   ObjectivesQuests:
   - parentId: 1
-    TargetId: EnemyEyeGreen
-    Amount: 2
-  - parentId: 1
-    TargetId: EnemyEyeRed
-    Amount: 2
+    TargetId: EyeGreen_Enemy
+    Amount: 1
   rewardType: 0
   skillReward: {fileID: 0}
-  itemReward: {fileID: 0}
-  amountReward: 0
+  itemReward: {fileID: 11400000, guid: 294184a4efe03994ab2a4fc4a9264633, type: 2}
+  amountReward: 1

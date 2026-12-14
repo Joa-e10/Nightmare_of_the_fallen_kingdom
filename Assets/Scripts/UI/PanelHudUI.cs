@@ -13,9 +13,22 @@ public class PanelHudUI : PanelUI
     [SerializeField] private Transform _questContainer;
     [SerializeField] private GameObject _questPrefab;
     public List<QuestsData> _listOfQuest = new List<QuestsData>();
-    public QuestsManager _questManager;
+    private QuestsManager _questManager;
     public LevelManager _levelManager;
     public int _previousLevel = 0;
+
+    private int _completeObjective;
+    private string _targetIdObjective;
+
+    private void OnEnable()
+    {
+        QuestsManager.OnReturnObjectiveComplete += SetObjectiveCompleteUI;
+    }
+
+    private void OnDisable()
+    {
+        QuestsManager.OnReturnObjectiveComplete -= SetObjectiveCompleteUI;
+    }
     private void RefreshHealthBar()
     {
         _healthBar.value = _player.getlives();
@@ -41,7 +54,8 @@ public class PanelHudUI : PanelUI
         if (_player == null) 
         {
             _player = _playerObject.GetComponent<Player>();
-            _levelManager = _playerObject.GetComponent<LevelManager>();
+            _questManager = _playerObject.GetComponent<QuestsManager>();
+            //_levelManager = _playerObject.GetComponent<LevelManager>();
         }
         RefreshHealthBar();
         RefreshexpBar();
@@ -50,13 +64,11 @@ public class PanelHudUI : PanelUI
 
     public void RefreshContainerQuest() 
     {
+        _listOfQuest = _questManager.GetListQuest();
         foreach (Transform t in _questContainer)
         {
             Destroy(t.gameObject);
         }
-         _questManager = _player.GetComponent<QuestsManager>();
-        //_listOfQuest = _questManager.GetListQuest();
-
 
         foreach (QuestsData quest in _listOfQuest)
         {
@@ -64,8 +76,25 @@ public class PanelHudUI : PanelUI
             SlotQuest_UI slotQuest = _newSlot.GetComponent<SlotQuest_UI>();
 
             slotQuest._textTitle.text = quest.title;
-            //slotQuest._textamountActually = 
+            slotQuest._textamountRequired.text = quest.ObjectivesQuests.Count.ToString();
+
+            foreach (Objective actuallyObjective in quest.ObjectivesQuests) 
+            {
+                if (_targetIdObjective != null) 
+                {
+                    if (actuallyObjective.TargetId == _targetIdObjective)
+                    {
+                        slotQuest._textamountActually.text = _completeObjective.ToString();
+                    }
+                }
+            }
         }
+    }
+
+    public void SetObjectiveCompleteUI(string targetId, int quantity) 
+    {
+        _completeObjective = quantity;
+        _targetIdObjective = targetId;
     }
 
     void Update()

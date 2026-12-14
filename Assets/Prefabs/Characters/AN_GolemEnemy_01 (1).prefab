@@ -523,6 +523,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AN_GolemEnemy_01 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 79ba44d13d533ed42bd1f1bf96c8fb1b, type: 3}
+      propertyPath: m_TagString
+      value: Golem_Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 1430163872569033345, guid: 79ba44d13d533ed42bd1f1bf96c8fb1b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: -0.000005709609
@@ -990,6 +994,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyGolem
   ShowTopMostFoldoutHeaderGroup: 1
+  _isDie: 0
   _speed: 5
   _currentHealth: 100
   ListContactPlayers1: []
