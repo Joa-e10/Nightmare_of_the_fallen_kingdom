@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestsData
   id: 2
   title: RECOLECTA LAS 3 FRUTAS
+  description: 'Hola guerrero! Necesito que recolectes las siguientes frutas: 2 Manzanas
+    y 3 Bananas'
   type: 1
   ObjectivesQuests:
   - parentId: 2

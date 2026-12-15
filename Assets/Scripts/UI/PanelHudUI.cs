@@ -20,9 +20,13 @@ public class PanelHudUI : PanelUI
     private int _completeObjective;
     private string _targetIdObjective;
 
+    [SerializeField] private GameObject _dialogueWindow;
+    [SerializeField] private TextMeshProUGUI _dialogueWindowText;
+
     private void OnEnable()
     {
         QuestsManager.OnReturnObjectiveComplete += SetObjectiveCompleteUI;
+        Npc.OnDisplayEnter += RefreshDialogueNpc;
     }
 
     private void OnDisable()
@@ -95,6 +99,20 @@ public class PanelHudUI : PanelUI
     {
         _completeObjective = quantity;
         _targetIdObjective = targetId;
+    }
+
+    private void RefreshDialogueNpc(string dialogueActually, bool stateWindow) 
+    {
+        if (stateWindow)
+        {
+            _dialogueWindow.SetActive(stateWindow);
+            _dialogueWindowText.text = dialogueActually;
+        }
+        else
+        {
+            _dialogueWindow.SetActive(stateWindow);
+            _dialogueWindowText.text = dialogueActually;
+        }
     }
 
     void Update()

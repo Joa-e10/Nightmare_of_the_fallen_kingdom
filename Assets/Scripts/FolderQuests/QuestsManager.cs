@@ -34,6 +34,14 @@ public class QuestsManager : MonoBehaviour
         return _playerQuests;
     }
 
+    public void setListQuest(QuestsData questRecived, bool stateDelivered) 
+    {
+        if (!stateDelivered)
+        {
+            _playerQuests.Add(questRecived);
+        }
+    }
+
     public void SearchObjectives(string targetId) //Obtenemos el "targetId" del objeto recolectado
     {
         if (targetId == "Player") return;

@@ -14,6 +14,7 @@ public class QuestsData : ScriptableObject
 {
     public int id;
     public string title;
+    public string description;
     public enum typeOfObjective { hunting, collect, goalDestination};
     public typeOfObjective type;
     public List<Objective> ObjectivesQuests = new List<Objective>();
