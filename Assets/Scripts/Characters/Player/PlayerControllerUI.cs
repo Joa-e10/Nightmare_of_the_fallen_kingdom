@@ -28,6 +28,7 @@ public class PlayerControllerUI : NetworkBehaviour
     void OnDisable()
     {
         Player.OnDiePlayer -= DeactivateAllMaps;
+        PanelReturnUI.OnRespawnPlayer -= ActivateMapPlayer;
     }
 
     public override void OnNetworkSpawn() 

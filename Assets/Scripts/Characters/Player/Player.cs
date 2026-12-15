@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -240,69 +239,6 @@ public class Player : characters
         _animator.SetBool("isMove", _inMove);
         _animator.SetBool("isDie", _isDie);
     }
-
-    //MEJORA DE ATRIBUTOS
-    /*public void UpgradeAttributes(string nameAttribute, int newValue) 
-    {
-        if (_attributes.ContainsKey(nameAttribute)) 
-        {
-            Debug.Log("Se actualizaron los valores");
-            _attributes[nameAttribute] += newValue;
-        }
-    }
-    public void BuffAttributes(string nameAttribute, int afterValue) 
-    {
-        if (!_isEndBuff)
-        {
-            StartCoroutine(BuffTime(nameAttribute, afterValue));
-        }
-        else 
-        {
-            if (_attributes.ContainsKey(nameAttribute))
-            {
-                _attributes[nameAttribute] -= afterValue;
-                _isEndBuff = true;
-            }
-        }
-    }
-
-    private IEnumerator BuffTime(string nameAttribute, int afterValue)
-    {
-        yield return new WaitForSeconds(3f);
-        Debug.Log("Pasaron los 3 seg de buff");
-        _isEndBuff = true;
-        BuffAttributes(nameAttribute,afterValue);
-    }*/
-
-    /// <summary>
-    /// Llama a esta función cuando el jugador mata a un enemigo para sumarle XP.
-    /// </summary>
-    /*public void AddXP(int amount)
-    {
-        currentXP += amount;
-        CheckLevelUp();
-    }
-
-    private void CheckLevelUp()
-    {
-        if (levelManager == null)
-        {
-            Debug.LogWarning("LevelManager no está asignado en el Inspector de " + gameObject.name);
-            return;
-        }
-
-        LevelData nextLevel = levelManager.GetLevelData(currentLevel + 1);
-
-        // Verifica si acumula suficiente XP para subir de nivel (soporta múltiples niveles seguidos)
-        while (nextLevel != null && currentXP >= nextLevel.requiredXP)
-        {
-            currentLevel++;
-            levelManager.LevelUp();
-
-            nextLevel = levelManager.GetLevelData(currentLevel + 1);
-        }
-    }*/
-
     protected override void Die()
     {
         if (_isDie)
@@ -311,17 +247,28 @@ public class Player : characters
         }
     }
 
-    public void SetPositionRespawn(NetworkObject playerObject) 
+    public void SetRespawnPoint(Transform checkPoint) 
     {
-        playerObject.transform.position = _respawnPoint.position;
+        _respawnPoint = checkPoint;
+    }
+
+    public void SetPositionRespawn() 
+    {
+        if (!IsOwner) return;
+
+        // Desactivamos temporalmente el controlador
+        _characterController.enabled = false;
+
+        // Cambiamos la posición del jugador
+        transform.position = _respawnPoint.position;
+
+        // Volvemos a activar el controlador
+        _characterController.enabled = true;
+
+        Debug.Log("Respawn ejecutado: " + transform.position);
     }
     void Update()
     {
-        foreach(KeyValuePair<string, int> attribute in _attributes) 
-        {
-            //Debug.Log("Atributos: "+attribute.Key+" Valor: "+attribute.Value);
-        }
-
         FallDamage(transform.transform.position);
         Vector3 moveDirection = GetCameraRelativeDirection();
 
@@ -333,5 +280,4 @@ public class Player : characters
 
         OnUpdateAnimations();
     }
-
 }

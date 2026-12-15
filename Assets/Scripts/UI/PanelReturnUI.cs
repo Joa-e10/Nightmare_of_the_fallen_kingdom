@@ -61,11 +61,13 @@ public class PanelReturnUI : MonoBehaviour
 
     public void PlayerReplay() 
     {
-        _player.SetStateDie(true);
+        _player.SetStateDie(false);
         _player.setlives(100);
-        _player.SetPositionRespawn(_playerObject);
+        _player.SetPositionRespawn();
         _panelReturn.SetActive(false);
         _panelHud.SetActive(true);
+
+        OnRespawnPlayer?.Invoke();
     }
 
     public void ReturnToMainMenu()

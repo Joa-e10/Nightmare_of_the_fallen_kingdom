@@ -50,7 +50,7 @@ public abstract class characters : NetworkBehaviour, IDamageable
     {
         _currentHealth -= amount; // Se resta el daño de la cantidad de vida actual.
         _isDamaged = true;
-        Debug.Log("Vida actual: " + _currentHealth); // Mostramos en consola cuánta vida queda.
+        //Debug.Log("Vida actual: " + _currentHealth); // Mostramos en consola cuánta vida queda.
         if (_currentHealth <= 0) // Cuando la vida menor o igual a cero morimos.
         {
             OnReturnCharacterTag?.Invoke(tag);

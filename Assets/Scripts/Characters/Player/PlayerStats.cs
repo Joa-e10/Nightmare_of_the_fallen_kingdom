@@ -223,10 +223,5 @@ public class PlayerStats : MonoBehaviour
     }
      void Update()
      {
-        Debug.Log("JOSE");
-        foreach (KeyValuePair<string, int> attribute in _attributes)
-        {
-            Debug.Log("Atributos: "+attribute.Key+" Valor: "+attribute.Value);
-        }
      }
 }
