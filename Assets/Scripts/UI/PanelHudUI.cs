@@ -63,6 +63,8 @@ public class PanelHudUI : PanelUI
             _player = _playerObject.GetComponent<Player>();
             _questManager = _playerObject.GetComponent<QuestsManager>();
             _levelManager = _playerObject.GetComponent<PlayerLevel>();
+
+            RefreshexpBar();
         }
         RefreshHealthBar();
         //RefreshexpBar();

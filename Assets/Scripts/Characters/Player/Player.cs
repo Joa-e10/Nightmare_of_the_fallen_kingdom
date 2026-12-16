@@ -60,13 +60,6 @@ public class Player : characters
         return _attributes;
     }
 
-    void Start()
-    {
-        _hud = GetComponent<Inventory>();
-        _characterController = GetComponent<CharacterController>();
-        _currentHealth = 100;
-    }
-
     void OnEnable()
     {
         Inventory.OnInventory += SetItemSaved;
@@ -78,8 +71,11 @@ public class Player : characters
 
     public override void OnNetworkSpawn()
     {
-        
-            Debug.Log("Player instanciado. OwnerClientId: " + OwnerClientId);
+        _hud = GetComponent<Inventory>();
+        _characterController = GetComponent<CharacterController>();
+        _currentHealth.Value = 100;
+
+        Debug.Log("Player instanciado. OwnerClientId: " + OwnerClientId);
             Debug.Log("¿Soy Owner?: " + IsOwner);
 
             GameObject bgObj = GameObject.Find("BackgroundInventory");
@@ -114,9 +110,9 @@ public class Player : characters
     //DESPAWN DISTANCE
     private void FallDamage(Vector3 actuallyDistance)
     {
-        if (actuallyDistance.y < heightLimit)
+        if (actuallyDistance.y < heightLimit && _currentHealth.Value > 0)
         {
-            _fallDamage = _fallDamage + 1;
+            _fallDamage = 2;
             TakeDamage(_fallDamage);
         }
     }

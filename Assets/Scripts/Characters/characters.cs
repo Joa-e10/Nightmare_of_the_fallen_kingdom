@@ -9,8 +9,8 @@ public abstract class characters : NetworkBehaviour, IDamageable
     public bool _isDamaged { get; protected set; }
     public bool _isDie;
     public int _speed = 4;
-    protected NetworkVariable<int> _maxHealth = new NetworkVariable<int>();
-    [SerializeField] protected int _currentHealth = 100; // Permite controlar la vida del player.
+    [SerializeField]private int _maxHealth;
+    protected NetworkVariable<int> _currentHealth = new NetworkVariable<int>(); // Permite controlar la vida del player.
 
     public static event Action<string> OnReturnCharacterTag;
     public static event Action<int> OnReturnExp;
@@ -24,7 +24,7 @@ public abstract class characters : NetworkBehaviour, IDamageable
     }
     public int getlives()//Metodo GET para enviar el valor actual de "_currentHealth"
     {
-        return _currentHealth;
+        return _currentHealth.Value;
     }
 
     public bool GetStateDie() 
@@ -38,21 +38,21 @@ public abstract class characters : NetworkBehaviour, IDamageable
 
     public void setlives(int amount)//Metodo SET para actualizar el valor de "_currentHealth"
     {
-        _currentHealth = _currentHealth + amount;
+        _currentHealth.Value += amount;
 
-        if (_isDie && _currentHealth >= _maxHealth.Value) 
+        if (_currentHealth.Value > _maxHealth) 
         {
-            _isDie = true;
+            _currentHealth.Value = 100;
         }
     }
 
     public void TakeDamage(int amount) // Usamos este metodo en public para que pueda ser llamado y bajar vida.
     {
         int counter = 0;
-        _currentHealth -= amount; // Se resta el daño de la cantidad de vida actual.
+        _currentHealth.Value -= amount; // Se resta el daño de la cantidad de vida actual.
         _isDamaged = true;
         //Debug.Log("Vida actual: " + _currentHealth); // Mostramos en consola cuánta vida queda.
-        if (_currentHealth <= 0) // Cuando la vida menor o igual a cero morimos.
+        if (_currentHealth.Value <= 0) // Cuando la vida menor o igual a cero morimos.
         {
             OnReturnCharacterTag?.Invoke(tag);
             _isDie = true;

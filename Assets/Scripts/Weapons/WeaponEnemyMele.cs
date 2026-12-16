@@ -11,7 +11,7 @@ public class WeaponEnemyMele : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
        Player player = other.GetComponent<Player>();
-        if (player != null)
+        if (player != null && player.GetStateDie() == false)
         {
             player.TakeDamage(_damage);
         }

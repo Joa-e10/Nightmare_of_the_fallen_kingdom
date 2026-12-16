@@ -1026,7 +1026,8 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _isDie: 0
   _speed: 4
-  _currentHealth: 100
+  _maxHealth: 100
+  _xpReward: 20
   ListContactPlayers1: []
   _weaponMeele: {fileID: 8308405291690650645}
   _rangeCheck: {fileID: 2689937792763300070}
@@ -1034,7 +1035,6 @@ MonoBehaviour:
   hitLayer:
     serializedVersion: 2
     m_Bits: 8
-  _xpReward: 20
   count: 0
   _isChildren: 0
 --- !u!65 &4068954220181828157

@@ -1576,7 +1576,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _isDie: 0
   _speed: 7
-  _currentHealth: 100
+  _maxHealth: 100
   _xpReward: 20
   heightLimit: 0
   _currentItemData: {fileID: 0}

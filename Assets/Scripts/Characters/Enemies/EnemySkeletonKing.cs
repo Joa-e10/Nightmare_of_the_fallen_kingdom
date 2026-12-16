@@ -126,7 +126,7 @@ public class EnemySkeletonKing : Enemy
         MoveEnemy();
         AttackEnemy();
 
-        if (_currentHealth <= 0) 
+        if (_currentHealth.Value <= 0)
         {
             Die();
         }
