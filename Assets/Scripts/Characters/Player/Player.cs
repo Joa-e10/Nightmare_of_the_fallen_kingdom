@@ -78,16 +78,32 @@ public class Player : characters
 
     public override void OnNetworkSpawn()
     {
-        _backgroundInventory = GameObject.Find("BackgroundInventory").GetComponent<Image>();
-       // _inventoryLimit = GameObject.Find("InventoryLimit").GetComponent<Transform>();
-        _playerInput.enabled = IsOwner;
-        _cam.SetActive(IsOwner);
-        heightLimit = transform.position.y - 5f;
+        
+            Debug.Log("Player instanciado. OwnerClientId: " + OwnerClientId);
+            Debug.Log("¿Soy Owner?: " + IsOwner);
 
-        if (_characterController == null)
-        {
-            _characterController = GetComponent<CharacterController>();
-        }
+            GameObject bgObj = GameObject.Find("BackgroundInventory");
+            if (bgObj != null)
+            {
+                _backgroundInventory = bgObj.GetComponent<Image>();
+            }
+
+            if (_playerInput != null)
+            {
+                _playerInput.enabled = IsOwner;
+            }
+
+            if (_cam != null)
+            {
+                _cam.SetActive(IsOwner);
+            }
+
+            heightLimit = transform.position.y - 5f;
+
+            if (_characterController == null)
+            {
+                _characterController = GetComponent<CharacterController>();
+            }
     }
 
     public override void OnNetworkDespawn() 

@@ -103,6 +103,7 @@ public class PanelHudUI : PanelUI
 
     private void RefreshDialogueNpc(string dialogueActually, bool stateWindow) 
     {
+        if (!_playerObject.IsOwner) return;
         if (stateWindow)
         {
             _dialogueWindow.SetActive(stateWindow);

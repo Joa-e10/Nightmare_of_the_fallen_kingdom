@@ -1,36 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &829035206248829612
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5615533542191279923}
-  m_Layer: 3
-  m_Name: States
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5615533542191279923
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829035206248829612}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8179181086147890148}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1748504014947622566
 GameObject:
   m_ObjectHideFlags: 0
@@ -216,38 +185,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &8765536266366184793
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8179181086147890148}
-  m_Layer: 3
-  m_Name: MachinePlayer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8179181086147890148
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8765536266366184793}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.009155273, y: 0.8770981, z: 0.30386353}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 5615533542191279923}
-  m_Father: {fileID: 173708413909886583}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8833699622829613106
 GameObject:
   m_ObjectHideFlags: 0
@@ -1426,9 +1363,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8065774014584644948}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8179181086147890148}
     - targetCorrespondingSourceObject: {fileID: 452845707996361441, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8439583996818051141}
@@ -1478,6 +1412,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2443251382543575239}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6993518890333058308}
   m_SourcePrefab: {fileID: 100100000, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}
 --- !u!4 &173708413909886583 stripped
 Transform:
@@ -1506,10 +1443,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 327127251
+  GlobalObjectIdHash: 2285999516
   InScenePlacedSourceGlobalObjectIdHash: 2285999516
   DeferredDespawnTick: 0
-  Ownership: 1
+  Ownership: 8
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
   ActiveSceneSynchronization: 0
@@ -1765,7 +1702,6 @@ MonoBehaviour:
   _objectivesActually: []
   _questsCompletes: []
   _playerQuests:
-  - {fileID: 11400000, guid: a14c458bde8c44349ba20638f33e0c48, type: 2}
   - {fileID: 11400000, guid: d1f936c6bcd952d4ebb16eda80eb52f6, type: 2}
 --- !u!114 &856280142739524098
 MonoBehaviour:
@@ -1802,6 +1738,42 @@ MonoBehaviour:
   currentLevel: 1
   currentXP: 0
   availableSkillPoints: 0
+--- !u!114 &6993518890333058308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658354909336845517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 1
+  m_Animator: {fileID: 6322844907135265445}
+  TransitionStateInfoList: []
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: isAttacking
+      NameHash: 973584577
+      Synchronize: 1
+      ParameterType: 9
+    - name: inSpecialAttack
+      NameHash: 2126113893
+      Synchronize: 1
+      ParameterType: 9
+    - name: isDie
+      NameHash: -704737930
+      Synchronize: 1
+      ParameterType: 4
+    - name: isMove
+      NameHash: 1308828276
+      Synchronize: 1
+      ParameterType: 4
+  AnimatorParametersExpanded: 0
 --- !u!4 &2235465650789763412 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7285025709699086136, guid: 5fbe3f9b86db09f408e32865cbd60de2, type: 3}

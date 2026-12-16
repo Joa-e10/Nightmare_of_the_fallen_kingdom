@@ -7328,6 +7328,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 81757112497589110, guid: 23b9794325fe10d43bb1fdef0b1d5e31, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 931914328109207925, guid: 23b9794325fe10d43bb1fdef0b1d5e31, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -16260,7 +16264,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1713376371
 Transform:
   m_ObjectHideFlags: 0
@@ -20083,6 +20087,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_ReyEsqueleto_01
       objectReference: {fileID: 0}
+    - target: {fileID: 563442937268715532, guid: 45cdab908504fc6478370aea727168b5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 908056902773676726, guid: 45cdab908504fc6478370aea727168b5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 55.719
@@ -20386,14 +20394,6 @@ PrefabInstance:
     - target: {fileID: 816219467177103554, guid: a46c9241e5e52784f9ec3e357a0c178c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4231011047730905011, guid: a46c9241e5e52784f9ec3e357a0c178c, type: 3}
-      propertyPath: _assignedMission
-      value: 
-      objectReference: {fileID: 11400000, guid: a14c458bde8c44349ba20638f33e0c48, type: 2}
-    - target: {fileID: 6521223752521970326, guid: a46c9241e5e52784f9ec3e357a0c178c, type: 3}
-      propertyPath: GlobalObjectIdHash
-      value: 2004730104
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20903,10 +20903,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: NetworkManager
       objectReference: {fileID: 0}
-    - target: {fileID: 6294448471677085366, guid: ac3a9b12ab9d70e4d9b55382b332cf6d, type: 3}
-      propertyPath: NetworkConfig.PlayerPrefab
-      value: 
-      objectReference: {fileID: 658354909336845517, guid: ec8cd7cad09e6c04fbf36d943bde26ee, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

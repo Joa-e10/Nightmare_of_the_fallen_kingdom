@@ -37,14 +37,19 @@ public class GameManager : MonoBehaviour
 
     private void OnClientConnected(ulong clientId)
     {
-        Debug.Log("Se conecto el jugador nro: " + clientId);
+        Debug.Log("Cliente conectado: " + clientId);
+
+        Debug.Log("Cantidad de clientes: " +
+            NetworkManager.Singleton.ConnectedClients.Count);
+
+       // Debug.Log("Se conecto el jugador nro: " + clientId);
         if (clientId == 0)
         {
-            Debug.Log("Tenemos dentro a un HOST");
+           // Debug.Log("Tenemos dentro a un HOST");
         }
         else
         {
-            Debug.Log("Tenemos dentro a un CLIENTE");
+           // Debug.Log("Tenemos dentro a un CLIENTE");
         }
     }
 

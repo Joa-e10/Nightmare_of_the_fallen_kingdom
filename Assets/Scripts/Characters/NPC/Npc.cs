@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using UnityEngine;
 
 public class Npc : MonoBehaviour
@@ -15,7 +14,7 @@ public class Npc : MonoBehaviour
         Player player = other.GetComponent<Player>();
         QuestsManager questManager = other.GetComponent<QuestsManager>();
 
-        if (player != null) 
+        if (player != null && player.IsOwner == true) 
         {
             _dialogueNpc = _assignedMission.description;
             OnDisplayEnter?.Invoke(_dialogueNpc, true);

@@ -43,7 +43,6 @@ public class PlayerStats : MonoBehaviour
     private void Awake()
     {
         if (Instance == null) Instance = this;
-        else Destroy(gameObject);
 
         //ResetStats();
     }
@@ -221,7 +220,4 @@ public class PlayerStats : MonoBehaviour
     {
         ResetStats();
     }
-     void Update()
-     {
-     }
 }

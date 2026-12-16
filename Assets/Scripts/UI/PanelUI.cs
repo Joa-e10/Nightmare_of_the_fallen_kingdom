@@ -13,7 +13,9 @@ public abstract class PanelUI : MonoBehaviour
             {
                 _playerObject = client.PlayerObject;
             }
+            Debug.Log($"Tenemos el: {client} y su playerObject: {_playerObject}");
         }
+
     }
 
     public NetworkObject GetObjectOwner() 
