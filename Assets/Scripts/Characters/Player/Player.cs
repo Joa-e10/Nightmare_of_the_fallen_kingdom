@@ -73,7 +73,6 @@ public class Player : characters
     {
         _hud = GetComponent<Inventory>();
         _characterController = GetComponent<CharacterController>();
-        _currentHealth.Value = 100;
 
         Debug.Log("Player instanciado. OwnerClientId: " + OwnerClientId);
             Debug.Log("¿Soy Owner?: " + IsOwner);
@@ -100,6 +99,9 @@ public class Player : characters
             {
                 _characterController = GetComponent<CharacterController>();
             }
+
+        if (!IsOwner) return;
+        _currentHealth.Value = 100;
     }
 
     public override void OnNetworkDespawn() 

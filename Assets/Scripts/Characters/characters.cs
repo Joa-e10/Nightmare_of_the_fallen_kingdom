@@ -10,8 +10,10 @@ public abstract class characters : NetworkBehaviour, IDamageable
     public bool _isDie;
     public int _speed = 4;
     [SerializeField]private int _maxHealth;
-    protected NetworkVariable<int> _currentHealth = new NetworkVariable<int>(); // Permite controlar la vida del player.
-
+    protected NetworkVariable<int> _currentHealth = new NetworkVariable<int>(0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Owner) // Permite controlar la vida del player.
+        ;
     public static event Action<string> OnReturnCharacterTag;
     public static event Action<int> OnReturnExp;
 
@@ -48,6 +50,8 @@ public abstract class characters : NetworkBehaviour, IDamageable
 
     public void TakeDamage(int amount) // Usamos este metodo en public para que pueda ser llamado y bajar vida.
     {
+        if (!IsOwner) return;
+
         int counter = 0;
         _currentHealth.Value -= amount; // Se resta el daño de la cantidad de vida actual.
         _isDamaged = true;

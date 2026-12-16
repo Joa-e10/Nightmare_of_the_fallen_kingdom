@@ -30,7 +30,7 @@ public class WeaponPlayerMele : MonoBehaviour
         Debug.Log("La colision esta entrando");
         var damageable = collision.gameObject.GetComponent<IDamageable>();
 
-        if (damageable != null)
+        if (damageable != null && collision.gameObject.tag != "Player")
         {
             DamageUpgrades();
             damageable.TakeDamage(_damageWeapon);

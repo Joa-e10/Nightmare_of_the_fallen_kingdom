@@ -15,10 +15,6 @@ public class PlayerControllerUI : NetworkBehaviour
     public GameObject _currentItem;
     public ItemData _currentItemData;
     private CraftingUI _componentCrafting;
-    void Awake()
-    {
-        ActivateMapPlayer();
-    }
 
     void OnEnable() 
     {
@@ -34,6 +30,7 @@ public class PlayerControllerUI : NetworkBehaviour
     public override void OnNetworkSpawn() 
     {
         _canvasManager = GameObject.Find("BackgroundInventory").GetComponent<CanvasManager>();
+        ActivateMapPlayer();
     }
 
     private void OnChange(InputValue input) 
@@ -129,6 +126,7 @@ public class PlayerControllerUI : NetworkBehaviour
     }
     public void ActivateMapPlayer()
     {
+        if (!_playerInput.enabled) return;
         _playerInput.actions.FindActionMap("UI").Disable();
         _playerInput.actions.FindActionMap("Player").Enable();
         _playerInput.SwitchCurrentActionMap("Player");

@@ -58,7 +58,7 @@ public class PanelHudUI : PanelUI
     public override void RefreshPanel_UI()
     {
         TakeOwner();
-        if (_player == null) 
+        if (_player == null)
         {
             _player = _playerObject.GetComponent<Player>();
             _questManager = _playerObject.GetComponent<QuestsManager>();
@@ -66,7 +66,7 @@ public class PanelHudUI : PanelUI
 
             RefreshexpBar();
         }
-        RefreshHealthBar();
+            RefreshHealthBar();
         //RefreshexpBar();
         RefreshContainerQuest();
     }
