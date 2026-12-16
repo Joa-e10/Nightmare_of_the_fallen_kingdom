@@ -13,18 +13,15 @@ MonoBehaviour:
   m_Name: CollectFruits_Quest
   m_EditorClassIdentifier: Assembly-CSharp::QuestsData
   id: 2
-  title: RECOLECTA LAS 3 FRUTAS
-  description: 'Hola guerrero! Necesito que recolectes las siguientes frutas: 2 Manzanas
-    y 3 Bananas'
-  type: 1
+  title: DERROTA AL REY ESQUELETO
+  description: Estas listo para derrotar al rey de reyes. Avanza al siguiente bioma
+    y derroca al rey.
+  type: 0
   ObjectivesQuests:
   - parentId: 2
-    TargetId: Apple_Rec
-    Amount: 2
-  - parentId: 2
-    TargetId: Banana_Rec
-    Amount: 3
+    TargetId: SkeletonKing_Enemy
+    Amount: 1
   rewardType: 0
   skillReward: {fileID: 11400000, guid: 03bec5d7d22bd5f4eb2151c973dcac33, type: 2}
   itemReward: {fileID: 11400000, guid: 856ddfa47baf06f4c9e765c5d5601e97, type: 2}
-  amountReward: 2
+  amountReward: 3

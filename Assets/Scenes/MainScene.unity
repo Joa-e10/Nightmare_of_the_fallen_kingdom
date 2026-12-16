@@ -1073,6 +1073,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4231011047730905011, guid: a46c9241e5e52784f9ec3e357a0c178c, type: 3}
+      propertyPath: _assignedMission
+      value: 
+      objectReference: {fileID: 11400000, guid: 4b6d633187942944b8b455dc5fdc2f6b, type: 2}
     - target: {fileID: 6521223752521970326, guid: a46c9241e5e52784f9ec3e357a0c178c, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3203085702
@@ -18040,11 +18044,11 @@ PrefabInstance:
     - target: {fileID: 5345229747158215949, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: '_listOfEnemies.Array.data[1]'
       value: 
-      objectReference: {fileID: 7007733910778985913, guid: 4244cf5a47566a841b7fcc7ecd8d039d, type: 3}
+      objectReference: {fileID: 5083520939265370330, guid: 6250b9ce0761e3d4a993729bbbdfb267, type: 3}
     - target: {fileID: 5345229747158215949, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: '_listOfEnemies.Array.data[2]'
       value: 
-      objectReference: {fileID: 7007733910778985913, guid: 4244cf5a47566a841b7fcc7ecd8d039d, type: 3}
+      objectReference: {fileID: 5083520939265370330, guid: 6250b9ce0761e3d4a993729bbbdfb267, type: 3}
     - target: {fileID: 5345229747158215949, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: '_listOfEnemies.Array.data[3]'
       value: 
@@ -19744,7 +19748,7 @@ PrefabInstance:
     - target: {fileID: 5345229747158215949, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: '_listOfEnemies.Array.data[1]'
       value: 
-      objectReference: {fileID: 7007733910778985913, guid: 4244cf5a47566a841b7fcc7ecd8d039d, type: 3}
+      objectReference: {fileID: 6599787793264445310, guid: 0a11bf8afbae0ab42b438bab1b5d07e4, type: 3}
     - target: {fileID: 5345229747158215949, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: '_listOfEnemies.Array.data[2]'
       value: 
@@ -20125,7 +20129,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 563442937268715532, guid: 45cdab908504fc6478370aea727168b5, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 908056902773676726, guid: 45cdab908504fc6478370aea727168b5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20431,6 +20435,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4231011047730905011, guid: a46c9241e5e52784f9ec3e357a0c178c, type: 3}
+      propertyPath: _assignedMission
+      value: 
+      objectReference: {fileID: 11400000, guid: d1f936c6bcd952d4ebb16eda80eb52f6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

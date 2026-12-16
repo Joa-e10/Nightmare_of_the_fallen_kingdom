@@ -14,11 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestsData
   id: 1
   title: SALVA LA ALDEA
+  description: Guerrero necesito que nos ayudes a derrotar los enemigos que estan
+    por atacar la aldea (3 EyeGreen).
   type: 0
   ObjectivesQuests:
   - parentId: 1
     TargetId: EyeGreen_Enemy
-    Amount: 1
+    Amount: 3
   rewardType: 0
   skillReward: {fileID: 0}
   itemReward: {fileID: 11400000, guid: 294184a4efe03994ab2a4fc4a9264633, type: 2}

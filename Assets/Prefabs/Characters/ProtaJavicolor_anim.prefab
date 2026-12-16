@@ -1576,6 +1576,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _isDie: 0
   _speed: 7
+  _questsManager: {fileID: 0}
   _maxHealth: 100
   _xpReward: 20
   heightLimit: 0
@@ -1701,12 +1702,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 454e9b5eefcda3545bde74310c89c145, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestsManager
+  ShowTopMostFoldoutHeaderGroup: 1
   _skillManager: {fileID: 2355460641367556261}
   _inventory: {fileID: 2837119296979327824}
   _objectivesActually: []
   _questsCompletes: []
-  _playerQuests:
-  - {fileID: 11400000, guid: d1f936c6bcd952d4ebb16eda80eb52f6, type: 2}
+  _playerQuests: []
 --- !u!114 &856280142739524098
 MonoBehaviour:
   m_ObjectHideFlags: 0
