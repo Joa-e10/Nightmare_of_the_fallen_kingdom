@@ -18,7 +18,6 @@ public abstract class Enemy : characters
     public float distanceToPlayer { get; protected set; }
     public float detectionRadius { get; protected set; } = 10f;
     public Vector3 _destinationMove { get; protected set; }
-    protected Transform _player;//Este se reemplaza por ---> Una variable nueva.
     public Transform _newTarget { get; protected set; }
     public bool _isAttacking { get; protected set; } = false;
     public bool _isCooldown { get; protected set; }

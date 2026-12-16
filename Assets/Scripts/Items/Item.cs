@@ -65,11 +65,6 @@ public abstract class Item : NetworkBehaviour
 
             DespawnServerRpc();
         }
-      else
-      {
-
-          //Debug.Log("No lo agarraste");
-      }
      // Debug.Log($"Local: {NetworkManager.LocalClientId} | " + $"Owner: {NetworkObject.OwnerClientId} | " + $"IsOwner: {IsOwner}");
     }
 

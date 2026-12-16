@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
-public class QuestsManager : MonoBehaviour
+public class QuestsManager : NetworkBehaviour
 {
     [SerializeField] private SkillManager _skillManager;
     [SerializeField] private Inventory _inventory;
@@ -16,19 +17,6 @@ public class QuestsManager : MonoBehaviour
     public static event Action<QuestsData> OnMissionComplete;
     public static event Action<string, int> OnReturnObjectiveComplete;
 
-    void OnEnable()
-    {
-        Item.OnReturnTragetId += SearchObjectives;
-        characters.OnReturnCharacterTag += SearchObjectives;
-        QuestsManager.OnMissionComplete += CollectionOfRewards;
-    }
-    void OnDisable()
-    {
-        Item.OnReturnTragetId -= SearchObjectives;
-        characters.OnReturnCharacterTag -= SearchObjectives;
-        QuestsManager.OnMissionComplete -= CollectionOfRewards;
-    }
-
     public List<QuestsData> GetListQuest() 
     {
         return _playerQuests;
@@ -40,6 +28,14 @@ public class QuestsManager : MonoBehaviour
         {
             _playerQuests.Add(questRecived);
         }
+    }
+
+    [Rpc(SendTo.Owner)]
+    public void UpdateObjectiveRpc(string targetId)
+    {
+        if (!IsOwner) return;
+
+        SearchObjectives(targetId);
     }
 
     public void SearchObjectives(string targetId) //Obtenemos el "targetId" del objeto recolectado

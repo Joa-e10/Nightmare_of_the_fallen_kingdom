@@ -9,6 +9,8 @@ public abstract class characters : NetworkBehaviour, IDamageable
     public bool _isDamaged { get; protected set; }
     public bool _isDie;
     public int _speed = 4;
+    [SerializeField] private QuestsManager _questsManager;
+    protected Transform _player;//Este se reemplaza por ---> Una variable nueva.
     [SerializeField]private int _maxHealth;
     protected NetworkVariable<int> _currentHealth = new NetworkVariable<int>(0,
         NetworkVariableReadPermission.Everyone,
@@ -58,7 +60,12 @@ public abstract class characters : NetworkBehaviour, IDamageable
         //Debug.Log("Vida actual: " + _currentHealth); // Mostramos en consola cuánta vida queda.
         if (_currentHealth.Value <= 0) // Cuando la vida menor o igual a cero morimos.
         {
-            OnReturnCharacterTag?.Invoke(tag);
+            QuestsManager questManager = _player.GetComponentInParent<QuestsManager>();
+
+            if (questManager != null)
+            {
+                questManager.UpdateObjectiveRpc(tag);
+            }
             _isDie = true;
 
             if (tag == "Player") return;

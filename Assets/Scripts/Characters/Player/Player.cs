@@ -19,6 +19,7 @@ public class Player : characters
         {"Defense", 6}
     };
 
+    private QuestsManager _questManager;
     private Inventory _hud;
     private bool _inRange;
     public ItemData _currentItemData;
@@ -72,6 +73,7 @@ public class Player : characters
     public override void OnNetworkSpawn()
     {
         _hud = GetComponent<Inventory>();
+        _questManager = GetComponent<QuestsManager>();
         _characterController = GetComponent<CharacterController>();
 
         Debug.Log("Player instanciado. OwnerClientId: " + OwnerClientId);
@@ -175,7 +177,7 @@ public class Player : characters
         if (inputValue.isPressed && _currentItem != null)// Si el inputValue esta siendo presionado y si "_currentIten" es verdadero.
         {
             _hud.AddItem(_currentItemData, _currentItem.getItemQuantity());
-            pickUpServerRpc();
+            pickUpServerRpc(_currentItem.tag);
         }
         else 
         {
@@ -185,9 +187,14 @@ public class Player : characters
         
     }
     [ServerRpc]
-    private void pickUpServerRpc()
+    private void pickUpServerRpc(string targetId)
     {
-      _currentItem.collected(); //Llamamos al metodo "collected" del objeto con el que esta colisionando
+        if (_questManager != null)
+        {
+            _questManager.UpdateObjectiveRpc(targetId);
+        }
+
+        _currentItem.collected();
     }
 
     public bool GetItemSaved()//Metodo GET para enviar el valor de "_inInventory"
