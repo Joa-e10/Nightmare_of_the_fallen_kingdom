@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
-public class Spawner : MonoBehaviour
+public class Spawner : NetworkBehaviour
 {
     [SerializeField] private List<Transform> _listOfPositions = new List<Transform>();
     [SerializeField] private List<GameObject> _listOfEnemies = new List<GameObject>();
@@ -17,6 +18,10 @@ public class Spawner : MonoBehaviour
     {
         
         OnActiveSpawn += SpawnEnemies;
+    }
+
+    public override void OnNetworkSpawn()
+    {
         _bc = GetComponent<BoxCollider>();
     }
 
@@ -39,17 +44,30 @@ public class Spawner : MonoBehaviour
     {
        if (_inicializate)
        {
-         _inicializate = false;
-         GameObject _enemySpawned;
-         int index = 0;
+         SpawnEnemiesServerRpc();
+       }
+    }
 
-         foreach (GameObject enemy in _listOfEnemies)
-         {
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    private void SpawnEnemiesServerRpc()
+    {
+        _inicializate = false;
+        GameObject _enemySpawned;
+        int index = 0;
+
+        foreach (GameObject enemy in _listOfEnemies)
+        {
             _enemySpawned = Instantiate(enemy, _listOfPositions[index].position, Quaternion.identity);
             _enemySpawned.GetComponent<NetworkObject>().Spawn();
             index++;
-         }
-         _bc.enabled = false;
-       }
+        }
+        DisableBc_ClientRpc();
+    }
+
+    [ClientRpc]
+
+    private void DisableBc_ClientRpc() 
+    {
+        _bc.enabled = false;
     }
 }

@@ -12045,6 +12045,14 @@ PrefabInstance:
       propertyPath: '_listOfPositions.Array.data[2]'
       value: 
       objectReference: {fileID: 532831649}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 985242538
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 998007976
+      objectReference: {fileID: 0}
     - target: {fileID: 7078369822159917005, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: m_Name
       value: SpawnerEnemy (5)
@@ -13890,6 +13898,14 @@ PrefabInstance:
       propertyPath: '_listOfPositions.Array.data[3]'
       value: 
       objectReference: {fileID: 539366087}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 4239466519
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 998007976
+      objectReference: {fileID: 0}
     - target: {fileID: 7078369822159917005, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: m_Name
       value: SpawnerEnemy (1)
@@ -18049,6 +18065,14 @@ PrefabInstance:
       propertyPath: '_listOfPositions.Array.data[3]'
       value: 
       objectReference: {fileID: 1907904891}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1806644224
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 998007976
+      objectReference: {fileID: 0}
     - target: {fileID: 7078369822159917005, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: m_Name
       value: SpawnerEnemy (4)
@@ -18852,6 +18876,14 @@ PrefabInstance:
       propertyPath: '_listOfPositions.Array.data[2]'
       value: 
       objectReference: {fileID: 1200364547}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 817992661
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 998007976
+      objectReference: {fileID: 0}
     - target: {fileID: 7078369822159917005, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: m_Name
       value: SpawnerEnemy (2)
@@ -18910,14 +18942,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5345229747158215949, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
-      propertyPath: '_listOfEnemies.Array.data[1]'
-      value: 
-      objectReference: {fileID: 6599787793264445310, guid: 0a11bf8afbae0ab42b438bab1b5d07e4, type: 3}
-    - target: {fileID: 5345229747158215949, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
-      propertyPath: '_listOfEnemies.Array.data[2]'
-      value: 
-      objectReference: {fileID: 7007733910778985913, guid: 4244cf5a47566a841b7fcc7ecd8d039d, type: 3}
-    - target: {fileID: 5345229747158215949, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: '_listOfPositions.Array.data[0]'
       value: 
       objectReference: {fileID: 559228268}
@@ -18929,6 +18953,14 @@ PrefabInstance:
       propertyPath: '_listOfPositions.Array.data[2]'
       value: 
       objectReference: {fileID: 586841565}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3649705611
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 998007976
+      objectReference: {fileID: 0}
     - target: {fileID: 7078369822159917005, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: m_Name
       value: SpawnerEnemy
@@ -19733,6 +19765,14 @@ PrefabInstance:
       propertyPath: '_listOfPositions.Array.data[2]'
       value: 
       objectReference: {fileID: 1240371018}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3632343244
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435913147407859839, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 998007976
+      objectReference: {fileID: 0}
     - target: {fileID: 7078369822159917005, guid: 6fe568ce536745a4583a2d73a62cbf96, type: 3}
       propertyPath: m_Name
       value: SpawnerEnemy (3)

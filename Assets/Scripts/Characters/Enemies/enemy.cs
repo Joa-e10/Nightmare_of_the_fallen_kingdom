@@ -130,6 +130,13 @@ public abstract class Enemy : characters
         }
         Debug.Log("El killer es: " + killer);
 
+        DespawnEnemyServerRpc();
+    }
+
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
+
+    public void DespawnEnemyServerRpc()
+    {
         GetComponent<NetworkObject>().Despawn(true);//Se destruye el item.
     }
 }
