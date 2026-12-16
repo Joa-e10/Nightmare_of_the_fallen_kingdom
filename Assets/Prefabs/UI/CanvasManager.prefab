@@ -1032,6 +1032,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4932069999798273656, guid: d840a99225e02984895e3d38e338e751, type: 3}
     - target: {fileID: 4403743574546125340, guid: 3357cf3ec9de86549a93fa7fb8e42013, type: 3}
+      propertyPath: _listOfLevels
+      value: 
+      objectReference: {fileID: 11400000, guid: 52d85933e8a0fd049ab8443cfeacc6aa, type: 2}
+    - target: {fileID: 4403743574546125340, guid: 3357cf3ec9de86549a93fa7fb8e42013, type: 3}
       propertyPath: _dialogueWindow
       value: 
       objectReference: {fileID: 8377393482038912247}

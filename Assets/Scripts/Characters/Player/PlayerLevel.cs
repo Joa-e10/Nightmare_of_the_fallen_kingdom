@@ -13,6 +13,7 @@ public class PlayerLevel : MonoBehaviour
     public static event Action<int> OnLevelUp;
     public static event Action<int, int> OnXPChanged;
     public static event Action<int> OnSkillPointsChanged;
+    public static event Action OnBarUpdate;
 
     public void Initialize()
     {
@@ -34,30 +35,32 @@ public class PlayerLevel : MonoBehaviour
     {
         currentXP += amount;
 
-        LevelData nextLevelData = GetLevelData(currentLevel);
+        LevelData nextLevelData = GetLevelData(currentLevel + 1);
+        Debug.Log($"Tenemos el nextLevel: {nextLevelData}");
         while (nextLevelData != null && currentXP >= nextLevelData.requiredXP)
         {
             currentXP -= nextLevelData.requiredXP;
             LevelUp();
-            nextLevelData = GetLevelData(currentLevel);
+            nextLevelData = GetLevelData(currentLevel + 1);
+            Debug.Log($"Tenemos el Level Actual/new: {nextLevelData}");
         }
-
         int required = nextLevelData != null ? nextLevelData.requiredXP : 0;
         OnXPChanged?.Invoke(currentXP, required);
+        OnBarUpdate?.Invoke();
     }
 
     public void LevelUp()
     {
         currentLevel++;
         LevelData reachedLevelData = GetLevelData(currentLevel);
-        int pointsEarned = reachedLevelData.skillPointsReward;
-
         //availableSkillPoints += pointsEarned;
 
         if (reachedLevelData == null)
         {
             Debug.Log("No existe este component");
         }
+
+        int pointsEarned = reachedLevelData.skillPointsReward;
 
         OnLevelUp?.Invoke(currentLevel);
         OnSkillPointsChanged?.Invoke(pointsEarned);

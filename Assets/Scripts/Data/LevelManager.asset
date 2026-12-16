@@ -73,6 +73,3 @@ MonoBehaviour:
   - levelNumber: 20
     requiredXP: 950
     skillPointsReward: 1
-  currentLevel: 3
-  currentXP: 0
-  availableSkillPoints: 0

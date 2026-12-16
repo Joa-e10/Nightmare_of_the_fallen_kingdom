@@ -15,6 +15,7 @@ public class PanelHudUI : PanelUI
     public List<QuestsData> _listOfQuest = new List<QuestsData>();
     private QuestsManager _questManager;
     public PlayerLevel _levelManager;
+    [SerializeField] private LevelManager _listOfLevels;
     public int _previousLevel = 0;
 
     private int _completeObjective;
@@ -27,11 +28,14 @@ public class PanelHudUI : PanelUI
     {
         QuestsManager.OnReturnObjectiveComplete += SetObjectiveCompleteUI;
         Npc.OnDisplayEnter += RefreshDialogueNpc;
+        PlayerLevel.OnBarUpdate += RefreshexpBar;
     }
 
     private void OnDisable()
     {
         QuestsManager.OnReturnObjectiveComplete -= SetObjectiveCompleteUI;
+        Npc.OnDisplayEnter -= RefreshDialogueNpc;
+        PlayerLevel.OnBarUpdate -= RefreshexpBar;
     }
     private void RefreshHealthBar()
     {
@@ -39,16 +43,15 @@ public class PanelHudUI : PanelUI
     }
     private void RefreshexpBar()
     {
-       _level.text = _levelManager.currentLevel.ToString();
+        _level.text = _levelManager.currentLevel.ToString();
 
-        if (_levelManager.currentLevel == _previousLevel)
+        foreach (LevelData level in _listOfLevels.levels) 
         {
-            _expBar.value = _levelManager.currentXP;
-        }
-        else 
-        {
-            _previousLevel = _levelManager.currentLevel;
-            _expBar.value = 0;
+            if (_levelManager.currentLevel == level.levelNumber)
+            {
+                _expBar.value = _levelManager.currentXP;
+                _expBar.maxValue = _listOfLevels.levels[_levelManager.currentLevel].requiredXP;
+            }
         }
     }
 
@@ -62,7 +65,7 @@ public class PanelHudUI : PanelUI
             _levelManager = _playerObject.GetComponent<PlayerLevel>();
         }
         RefreshHealthBar();
-        RefreshexpBar();
+        //RefreshexpBar();
         RefreshContainerQuest();
     }
 
