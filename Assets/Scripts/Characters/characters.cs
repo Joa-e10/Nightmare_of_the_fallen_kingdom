@@ -14,8 +14,11 @@ public abstract class characters : NetworkBehaviour, IDamageable
     [SerializeField]private int _maxHealth;
     protected NetworkVariable<int> _currentHealth = new NetworkVariable<int>(0,
         NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Owner) // Permite controlar la vida del player.
-        ;
+        NetworkVariableWritePermission.Owner);
+    [SerializeField] protected Animator _animator;
+
+
+
     public static event Action<string> OnReturnCharacterTag;
     public static event Action<int> OnReturnExp;
 

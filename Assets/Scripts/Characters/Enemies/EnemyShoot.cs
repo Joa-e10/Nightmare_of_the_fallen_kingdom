@@ -6,7 +6,6 @@ public class EnemyShoot : Enemy
 {
     [SerializeField]private GameObject _bulletEnemyPrefab;
     private bool _isShooting;
-    [SerializeField] private Animator _animator;
 
     private void Start()
     {
