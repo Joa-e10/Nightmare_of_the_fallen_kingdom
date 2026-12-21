@@ -15,7 +15,7 @@ public class Destructible : NetworkBehaviour, IDamageable
         _currentHealth = _maxHealth;
 
     }
-    public void TakeDamage(int amount)
+    public void TakeDamage(int amount, NetworkObject playerObject)
     {
         Debug.Log("Tenemos daño en el barril");
             _currentHealth -= amount; // Se resta el daño de la cantidad de vida actual.

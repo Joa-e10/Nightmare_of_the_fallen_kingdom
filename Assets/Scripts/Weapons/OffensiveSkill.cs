@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,7 +13,7 @@ public class OffensiveSkill : Skill
     private Rigidbody _rb;
     private float _delayDirection;
     private int _speed;
-
+    [SerializeField] private NetworkObject _playerNet;
     private void OnEnable()
     {
         _cooldown = _data.cooldown;
@@ -26,12 +27,14 @@ public class OffensiveSkill : Skill
     {
         Enemy enemy = other.GetComponent<Enemy>();
 
-        if (enemy != null)
-        {
-            Debug.Log("Le hicimos daño al enemigo con: "+_damage+ "de daño");
-            enemy.TakeDamage(_damage);
-            Destroy(gameObject);
-        }
+        if (_playerNet == null) return;
+
+            if (enemy != null)
+            {
+                Debug.Log("Le hicimos daño al enemigo con: " + _damage + "de daño");
+                enemy.TakeDamage(_damage, _playerNet);
+                Destroy(gameObject);
+            }
     }
 
     public void setDirectionSkill(Vector3 direction)

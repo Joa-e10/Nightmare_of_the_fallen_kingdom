@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public class BulletEnemy : MonoBehaviour
@@ -7,6 +8,8 @@ public class BulletEnemy : MonoBehaviour
     private Vector3 _direction;
     private int speed = 10;
     private Rigidbody _rb;
+
+    [SerializeField] private NetworkObject _enemyNet;
     void Start()
     {
         _rb = GetComponent<Rigidbody>(); // Toma el componente rigidbody2D del objeto.
@@ -22,7 +25,7 @@ public class BulletEnemy : MonoBehaviour
         Player player = other.GetComponent<Player>();
         if (player != null && player.GetStateDie() == false)
         {
-            player.TakeDamage(_damage);
+            player.TakeDamage(_damage, _enemyNet);
             Destroy(gameObject);
         }
         else 

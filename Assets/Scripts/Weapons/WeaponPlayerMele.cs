@@ -1,18 +1,17 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 public class WeaponPlayerMele : MonoBehaviour
 {
-    [SerializeField] private Player _playerOwner;
+    [SerializeField] private NetworkObject _playerNet;
+    [SerializeField] private PlayerStats _playerStats;
     private int _damageWeapon = 0;
-
     private void DamageUpgrades()
     {
-        PlayerStats stats = _playerOwner != null ? _playerOwner.GetComponent<PlayerStats>() : null;
-        if (stats == null) stats = PlayerStats.Instance;
-        if (stats == null) return;
+        if (_playerStats == null) return;
 
-        foreach (KeyValuePair<string, int> attribute in stats.GetAttributes())
+        foreach (KeyValuePair<string, int> attribute in _playerStats.GetAttributes())
         {
             if (attribute.Key == "Attack")
             {
@@ -33,11 +32,8 @@ public class WeaponPlayerMele : MonoBehaviour
         if (damageable != null && collision.gameObject.tag != "Player")
         {
             DamageUpgrades();
-            damageable.TakeDamage(_damageWeapon);
+            damageable.TakeDamage(_damageWeapon, _playerNet);
             _damageWeapon = 0;
-        }
-        else
-        {
         }
     }
 

@@ -1447,7 +1447,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1190364554
+  GlobalObjectIdHash: 327127251
   InScenePlacedSourceGlobalObjectIdHash: 2285999516
   DeferredDespawnTick: 0
   Ownership: 8
@@ -1578,8 +1578,10 @@ MonoBehaviour:
   _speed: 7
   _questsManager: {fileID: 0}
   _maxHealth: 100
+  _animator: {fileID: 6322844907135265445}
   _xpReward: 20
   heightLimit: 0
+  _playerNet: {fileID: 9170849901174577919}
   _currentItemData: {fileID: 0}
   _currentItem: {fileID: 0}
   _playerInput: {fileID: 7856179364838509617}
@@ -1589,7 +1591,6 @@ MonoBehaviour:
   _weaponMelee: {fileID: 0}
   _cam: {fileID: 8833699622829613106}
   levelManager: {fileID: 11400000, guid: 52d85933e8a0fd049ab8443cfeacc6aa, type: 2}
-  _animator: {fileID: 6322844907135265445}
   _respawnPoint: {fileID: 4343794240875980370, guid: 845018eea2ae6cc47aef1b70f640728e, type: 3}
 --- !u!114 &6203047840639134802
 MonoBehaviour:
@@ -1798,9 +1799,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 6248365315117882881}
     m_Modifications:
     - target: {fileID: 1174943633591790978, guid: 971ff1f7974bc1d4f9cf6265b6495a99, type: 3}
+      propertyPath: _playerNet
+      value: 
+      objectReference: {fileID: 9170849901174577919}
+    - target: {fileID: 1174943633591790978, guid: 971ff1f7974bc1d4f9cf6265b6495a99, type: 3}
       propertyPath: _playerOwner
       value: 
       objectReference: {fileID: 7539766411338739166}
+    - target: {fileID: 1174943633591790978, guid: 971ff1f7974bc1d4f9cf6265b6495a99, type: 3}
+      propertyPath: _playerStats
+      value: 
+      objectReference: {fileID: 856280142739524098}
     - target: {fileID: 3997914722014724606, guid: 971ff1f7974bc1d4f9cf6265b6495a99, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.007499189

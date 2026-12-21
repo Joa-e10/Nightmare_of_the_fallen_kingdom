@@ -5,6 +5,7 @@ public class EnemyEye : Enemy
 {
     public override void OnNetworkSpawn()
     {
+        _currentHealth.Value = 50;
         _agent = GetComponent<NavMeshAgent>();
         //_playerScript = GetComponent<Player>();//Tomamos el Transform del objeto PLAYER.
         _agent.speed = _speed;//Cambiamos la velocidad del agente.

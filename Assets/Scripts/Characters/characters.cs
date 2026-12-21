@@ -53,30 +53,8 @@ public abstract class characters : NetworkBehaviour, IDamageable
         }
     }
 
-    public void TakeDamage(int amount) // Usamos este metodo en public para que pueda ser llamado y bajar vida.
-    {
-        if (!IsOwner) return;
+    public abstract void TakeDamage(int amount, NetworkObject playerObject); // Usamos este metodo en public para que pueda ser llamado y bajar vida.
 
-        int counter = 0;
-        _currentHealth.Value -= amount; // Se resta el daño de la cantidad de vida actual.
-        _isDamaged = true;
-        //Debug.Log("Vida actual: " + _currentHealth); // Mostramos en consola cuánta vida queda.
-        if (_currentHealth.Value <= 0) // Cuando la vida menor o igual a cero morimos.
-        {
-            QuestsManager questManager = _player.GetComponentInParent<QuestsManager>();
-
-            if (questManager != null)
-            {
-                questManager.UpdateObjectiveRpc(tag);
-            }
-            _isDie = true;
-
-            if (tag == "Player") return;
-            OnReturnExp?.Invoke(_xpReward);
-            counter++;
-        }
-        Debug.Log($"Devolvemos {_xpReward} de parte de: {this.gameObject}. Contidad de veces: {counter}");
-    }
 
     protected abstract void Die();
 }

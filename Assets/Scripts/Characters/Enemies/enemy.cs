@@ -107,28 +107,31 @@ public abstract class Enemy : characters
         // Debug.Log("Hay un total de: " + _cantColliders + " de players en la colision");
     }
 
-    public void OnDrawGizmosSelected()
+    public override void TakeDamage(int amount, NetworkObject playerObject) // Usamos este metodo en public para que pueda ser llamado y bajar vida.
     {
-        Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(transform.position, detectionRadius);
+        if (_isDie) return;
+
+        NetworkObject currentPlayer = playerObject;
+
+        _currentHealth.Value -= amount; // Se resta el daño de la cantidad de vida actual.
+        _isDamaged = true;
+
+        if (_currentHealth.Value <= 0) // Cuando la vida menor o igual a cero morimos.
+        {
+            QuestsManager questManager = currentPlayer.GetComponent<QuestsManager>();
+            PlayerLevel levelManager = currentPlayer.GetComponent<PlayerLevel>();
+
+            if (questManager != null && levelManager != null)
+            {
+                levelManager.AddXP(_xpReward);
+                questManager.UpdateObjectiveRpc(tag);
+                _isDie = true;
+            }
+        }
     }
 
     protected override void Die()
     {
-        PlayerLevel killer = null;
-        // Si no se especificó un jugador, intentamos obtener el script del último objetivo enfocado
-        if (killer == null && _newTarget != null)
-        {
-            killer = _newTarget.GetComponent<PlayerLevel>();
-        }
-
-        // Le otorgamos la XP al jugador si se encontró
-        if (killer != null)
-        {
-            killer.AddXP(_xpReward);
-        }
-        Debug.Log("El killer es: " + killer);
-
         DespawnEnemyServerRpc();
     }
 
@@ -137,5 +140,12 @@ public abstract class Enemy : characters
     public void DespawnEnemyServerRpc()
     {
         GetComponent<NetworkObject>().Despawn(true);//Se destruye el item.
+    }
+
+
+    public void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(transform.position, detectionRadius);
     }
 }

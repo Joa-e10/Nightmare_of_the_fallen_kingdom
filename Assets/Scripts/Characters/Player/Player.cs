@@ -19,6 +19,8 @@ public class Player : characters
         {"Defense", 6}
     };
 
+    [SerializeField]private NetworkObject _playerNet;
+
     private QuestsManager _questManager;
     private Inventory _hud;
     private bool _inRange;
@@ -47,7 +49,6 @@ public class Player : characters
     [SerializeField] private LevelManager levelManager;
 
     [Header("Animations")]
-    [SerializeField] private Animator _animator;
     [SerializeField]private Transform _respawnPoint;
 
     public static event Action OnDiePlayer;
@@ -103,7 +104,7 @@ public class Player : characters
             }
 
         if (!IsOwner) return;
-        _currentHealth.Value = 100;
+        _currentHealth.Value = 1000;
     }
 
     public override void OnNetworkDespawn() 
@@ -117,7 +118,7 @@ public class Player : characters
         if (actuallyDistance.y < heightLimit && _currentHealth.Value > 0)
         {
             _fallDamage = 2;
-            TakeDamage(_fallDamage);
+            TakeDamage(_fallDamage, NetworkObject);
         }
     }
 
@@ -168,6 +169,19 @@ public class Player : characters
     private void OnMove(InputValue inputValue)  // Utilizamos el metodo OnMove designado para la accion de mover.
     {
         _input = inputValue.Get<Vector2>();
+    }
+
+    public override void TakeDamage(int amount, NetworkObject playerObject) // Usamos este metodo en public para que pueda ser llamado y bajar vida.
+    {
+       if (!IsOwner) return;
+
+       _currentHealth.Value -= amount; // Se resta el daño de la cantidad de vida actual.
+       _isDamaged = true;
+
+       if (_currentHealth.Value <= 0) // Cuando la vida menor o igual a cero morimos.
+       {
+           _isDie = true;
+       }
     }
 
     //RECOLECCION
