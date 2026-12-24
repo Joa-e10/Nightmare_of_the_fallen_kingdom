@@ -113,7 +113,7 @@ public abstract class Enemy : characters
 
         NetworkObject currentPlayer = playerObject;
 
-        _currentHealth.Value -= amount; // Se resta el daño de la cantidad de vida actual.
+        UpdateCurrentHealthServerRpc(amount);
         _isDamaged = true;
 
         if (_currentHealth.Value <= 0) // Cuando la vida menor o igual a cero morimos.
@@ -128,6 +128,12 @@ public abstract class Enemy : characters
                 _isDie = true;
             }
         }
+    }
+
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
+    public void UpdateCurrentHealthServerRpc(int amount)
+    {
+      _currentHealth.Value -= amount; // Se resta el daño de la cantidad de vida actual.
     }
 
     protected override void Die()

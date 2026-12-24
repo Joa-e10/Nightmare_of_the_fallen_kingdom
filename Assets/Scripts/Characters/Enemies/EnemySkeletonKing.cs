@@ -31,6 +31,9 @@ public class EnemySkeletonKing : Enemy
         _playerScript = GetComponent<Player>();
         _agent.speed = _speed;
         _agent.isStopped = true;
+
+        if (!IsOwner) return;
+        _currentHealth.Value = _maxHealth;
     }
 
     public override void OnNetworkPreDespawn()

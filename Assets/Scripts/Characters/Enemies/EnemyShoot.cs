@@ -15,6 +15,9 @@ public class EnemyShoot : Enemy
     {
         _agent = GetComponent<NavMeshAgent>();
         _agent.speed = _speed;//Cambiamos la velocidad del agente.
+
+        if (!IsOwner) return;
+        _currentHealth.Value = _maxHealth;
     }
 
     void Update()
@@ -26,7 +29,6 @@ public class EnemyShoot : Enemy
 
     public override void MoveEnemy()
     {
-
         Target();
 
         if (_newTarget != null)
@@ -49,7 +51,6 @@ public class EnemyShoot : Enemy
                 _agent.SetDestination(_newTarget.position);
             }
         }
-        Debug.Log("DetectionRadius: "+detectionRadius);
     }
 
     private IEnumerator Cooldown()

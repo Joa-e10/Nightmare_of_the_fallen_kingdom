@@ -299,6 +299,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1346e2be03c3f19469c9ca128c1d3d2f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1615094233347042892}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1346e2be03c3f19469c9ca128c1d3d2f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1028574477656138990}
   m_SourcePrefab: {fileID: 100100000, guid: 1346e2be03c3f19469c9ca128c1d3d2f, type: 3}
 --- !u!1 &5083520939265370330 stripped
 GameObject:
@@ -317,7 +320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2574209422
+  GlobalObjectIdHash: 3234918639
   InScenePlacedSourceGlobalObjectIdHash: 1085437074
   DeferredDespawnTick: 0
   Ownership: 1
@@ -495,6 +498,63 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1028574477656138990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5083520939265370330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 0
+  m_Animator: {fileID: 1615094233347042892}
+  TransitionStateInfoList:
+  - IsCrossFadeExit: 0
+    Layer: 0
+    OriginatingState: 765711723
+    DestinationState: 1080829965
+    TransitionDuration: 0
+    TriggerNameHash: 973584577
+    TransitionIndex: 1
+  - IsCrossFadeExit: 0
+    Layer: 0
+    OriginatingState: 2081823275
+    DestinationState: 1080829965
+    TransitionDuration: 0
+    TriggerNameHash: 973584577
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 0
+    OriginatingState: 375673178
+    DestinationState: 1080829965
+    TransitionDuration: 0
+    TriggerNameHash: 973584577
+    TransitionIndex: 0
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: isMove
+      NameHash: 1308828276
+      Synchronize: 1
+      ParameterType: 4
+    - name: isDie
+      NameHash: -704737930
+      Synchronize: 1
+      ParameterType: 4
+    - name: isAttacking
+      NameHash: 973584577
+      Synchronize: 1
+      ParameterType: 9
+    - name: isDamaged
+      NameHash: -1173357525
+      Synchronize: 1
+      ParameterType: 4
+  AnimatorParametersExpanded: 0
 --- !u!4 &6692334281236490134 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7596780787536219619, guid: 1346e2be03c3f19469c9ca128c1d3d2f, type: 3}

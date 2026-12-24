@@ -14,6 +14,8 @@ public class EnemySkeleton : Enemy
         _playerScript = GetComponent<Player>();//Tomamos el Transform del objeto PLAYER.
         _agent.speed = _speed;//Cambiamos la velocidad del agente.
 
+        if (!IsOwner) return;
+        _currentHealth.Value = _maxHealth;
     }
 
     public override void OnNetworkDespawn()
@@ -59,7 +61,7 @@ public class EnemySkeleton : Enemy
     }
     public override void AttackEnemy()
     {
-        if (_isAttacking || _isCooldown)return;
+        if (_isAttacking || _isCooldown) return;
 
         if (!Physics.Raycast(_rangeCheck.position,transform.forward,out _hit,rangeDistance, hitLayer))return;
         _isAttacking = true;

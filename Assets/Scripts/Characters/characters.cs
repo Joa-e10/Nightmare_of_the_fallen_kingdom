@@ -11,7 +11,7 @@ public abstract class characters : NetworkBehaviour, IDamageable
     public int _speed = 4;
     [SerializeField] private QuestsManager _questsManager;
     protected Transform _player;//Este se reemplaza por ---> Una variable nueva.
-    [SerializeField]private int _maxHealth;
+    [SerializeField]protected int _maxHealth;
     protected NetworkVariable<int> _currentHealth = new NetworkVariable<int>(0,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Owner);

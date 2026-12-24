@@ -5,41 +5,38 @@ public class EnemyEye : Enemy
 {
     public override void OnNetworkSpawn()
     {
-        _currentHealth.Value = 50;
         _agent = GetComponent<NavMeshAgent>();
         //_playerScript = GetComponent<Player>();//Tomamos el Transform del objeto PLAYER.
         _agent.speed = _speed;//Cambiamos la velocidad del agente.
+
+        if (!IsOwner) return;
+        _currentHealth.Value = _maxHealth;
     }
 
     public override void MoveEnemy()
     {
         Target();
 
-        if (_newTarget != null)
-        {
-            if (distanceToPlayer < 4 || distanceToPlayer > detectionRadius)
-            {
-                _agent.isStopped = true;
-                _inMove = false;
-                Vector3 direction = (_player.position - transform.position);
-                direction.y = 0;
+        if (_newTarget == null) return;
 
-                Quaternion targetRotation = Quaternion.LookRotation(direction);
-
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, 360f * Time.deltaTime);
-            }
-            else
-            {
-                _agent.isStopped = false;
-                _inMove = true;
-                _agent.SetDestination(_newTarget.position);
-            }
-        }
-        else 
+        if (distanceToPlayer < 4 || distanceToPlayer > detectionRadius)
         {
             _agent.isStopped = true;
             _inMove = false;
+            Vector3 direction = (_player.position - transform.position);
+            direction.y = 0;
+
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, 360f * Time.deltaTime);
         }
+        else
+        {
+            _agent.isStopped = false;
+            _inMove = true;
+            _agent.SetDestination(_newTarget.position);
+        }
+
     }
     private IEnumerator Cooldown()
     {
