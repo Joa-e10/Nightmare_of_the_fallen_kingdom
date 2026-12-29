@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
 public class Inventory : NetworkBehaviour
 {
@@ -23,6 +24,7 @@ public class Inventory : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
             _inventoryUI = GameObject.Find("BackgroundInventory").GetComponent<InventoryUI>();
+
     }
 
     public List<string> GetListEquiped() 
@@ -76,7 +78,7 @@ public class Inventory : NetworkBehaviour
                 _inventory.Add(itemName, itemAmount);
                 //Debug.Log("Agrega item nuevo");
             }
-            OnInventory?.Invoke(true);
+            _player.SetItemSaved(true);
         }
         else if (_inventory.ContainsKey(itemName))
         {
@@ -84,13 +86,13 @@ public class Inventory : NetworkBehaviour
             {
                 _inventory[itemName] += itemAmount;
                 //Debug.Log("Suma cantidad a un item existente");
-                OnInventory?.Invoke(true);
+                _player.SetItemSaved(true);
             }
         }
-        else 
+        else
         {
             Debug.Log("INVENTARIO LLENO PAAA");
-            OnInventory?.Invoke(false);
+            _player.SetItemSaved(false);
         }
         _inventoryUI.RefreshPanel_UI();
     }
@@ -192,11 +194,41 @@ public class Inventory : NetworkBehaviour
 
             if (_currentItemData == null) return;
 
+        DropItemServerRpc(_currentItemData._itemPrefab.name);
+
             UpdateItem(_currentItemData, 1);
             _inventoryUI.RefreshPanel_UI();
-            GameObject _itemDrop = Instantiate(_currentItemData._itemPrefab, transform.position, Quaternion.identity);
-            _itemDrop.GetComponent<NetworkObject>().Spawn();
 
          _itemSelected = null;
     }
+
+    [ServerRpc]
+    public void DropItemServerRpc(string itemId)
+    {
+        GameObject currentDropItem = GetItemPrefab(itemId);
+
+        if(currentDropItem == null) return;
+        Debug.Log("-----INSTANCIAMOS EL ITEM EN EL MUNDO-----");
+        GameObject _itemDrop = Instantiate(currentDropItem, transform.position, Quaternion.identity);
+        _itemDrop.GetComponent<NetworkObject>().Spawn();
+    }
+
+    public GameObject GetItemPrefab(string itemId) 
+    {
+        NetworkManager networkManager = NetworkManager.Singleton;
+        foreach (var prefabList in networkManager.NetworkConfig.Prefabs.NetworkPrefabsLists)
+        {
+            foreach (var networkPrefab in prefabList.PrefabList)
+            {
+                if (networkPrefab.Prefab.name == itemId) 
+                {
+                    Debug.Log("Se retorno: "+networkPrefab.Prefab.name);
+                    return networkPrefab.Prefab;
+                }
+            }
+        }
+        Debug.Log($"Se retorno: NULL");
+        return null;
+    }
+
 }

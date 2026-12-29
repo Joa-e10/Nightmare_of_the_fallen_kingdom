@@ -7,7 +7,6 @@ using UnityEngine.UI;
 
 public class Player : characters
 {
-    private bool _slotsFull;
     private bool _inInventory;
     public float heightLimit;
     private int _fallDamage = 2;
@@ -62,22 +61,13 @@ public class Player : characters
         return _attributes;
     }
 
-    void OnEnable()
-    {
-        Inventory.OnInventory += SetItemSaved;
-    }
-    void OnDisable()
-    {
-        Inventory.OnInventory -= SetItemSaved;
-    }
-
     public override void OnNetworkSpawn()
     {
+
         _hud = GetComponent<Inventory>();
         _questManager = GetComponent<QuestsManager>();
         _characterController = GetComponent<CharacterController>();
 
-        Debug.Log("Player instanciado. OwnerClientId: " + OwnerClientId);
             Debug.Log("¿Soy Owner?: " + IsOwner);
 
             GameObject bgObj = GameObject.Find("BackgroundInventory");
@@ -187,28 +177,63 @@ public class Player : characters
     //RECOLECCION
     private void OnPickUp(InputValue inputValue) // Metodo para la recoleccion del item.
     {
-        Debug.Log("Valor del input: " + inputValue);
-        if (inputValue.isPressed && _currentItem != null)// Si el inputValue esta siendo presionado y si "_currentIten" es verdadero.
+        if (!inputValue.isPressed || _currentItem == null)
+            return;
+
+        // Reiniciamos el estado de guardado.
+        SetItemSaved(false);
+
+        // Intentamos agregar el objeto al inventario.
+        _hud.AddItem(
+            _currentItemData,
+            _currentItem.getItemQuantity()
+        );
+
+        // Comprobamos si se guardó correctamente.
+        if (!GetItemSaved())
         {
-            _hud.AddItem(_currentItemData, _currentItem.getItemQuantity());
-            pickUpServerRpc(_currentItem.tag);
-        }
-        else 
-        {
-            Debug.Log("No esta dejandose alzar");
+            Debug.Log("No se pudo guardar el objeto.");
+            return;
         }
 
-        
+        NetworkObject netObj = _currentItem.GetComponent<NetworkObject>();
+
+        Debug.Log("=== ESTADO DEL ITEM AL RECOLECTAR ===");
+        Debug.Log("Jugador es Host: " + IsServer);
+        Debug.Log("Jugador es Owner: " + IsOwner);
+        Debug.Log("Item: " + _currentItem.name);
+        Debug.Log("NetworkObject existe: " + (netObj != null));
+
+        if (netObj == null || !netObj.IsSpawned)
+        {
+            Debug.LogWarning("El objeto no está spawneado.");
+            return;
+        }
+
+        Debug.Log("NetworkObjectId: " + netObj.NetworkObjectId);
+
+        NetworkObjectReference itemReference =
+            new NetworkObjectReference(netObj);
+
+        pickUpServerRpc(itemReference);
     }
     [ServerRpc]
-    private void pickUpServerRpc(string targetId)
+    private void pickUpServerRpc(NetworkObjectReference itemReference)
     {
+        Debug.Log("=== PICKUP SERVER RPC RECIBIDO ===");
+
+        if (!itemReference.TryGet(out NetworkObject itemNetworkObject)) return;
+
+        Item item = itemNetworkObject.GetComponent<Item>();
+
+        if (item == null) return;
+
         if (_questManager != null)
         {
-            _questManager.UpdateObjectiveRpc(targetId);
+            _questManager.UpdateObjectiveRpc(itemNetworkObject.tag);
         }
 
-        _currentItem.collected();
+        item.CollectedOnServer();
     }
 
     public bool GetItemSaved()//Metodo GET para enviar el valor de "_inInventory"
@@ -219,6 +244,7 @@ public class Player : characters
     public void SetItemSaved(bool newState)//Metodo SET para actualizar el estado de "_inInventory"
     {
        _inInventory = newState;
+       // Debug.Log("EL ITEM SE ESTA GUARDANDO EN: " +_inInventory);
     }
 
     private void OnTriggerEnter(Collider other) //Metodo con el que verificamos la colision de entrada.
@@ -228,6 +254,12 @@ public class Player : characters
         if (item != null) //Si "item" tiene un valor distinto de null.
         {
             _currentItem = item; //"_currentItem" va a ser igual a item.
+
+            Debug.Log("=== ASIGNACIÓN DE CURRENT ITEM ===" +
+                $"Objeto detectado: {other.name}" +
+                $"Instance ID: {other.gameObject.GetInstanceID()}" +
+                $"Objeto raíz: {other.transform.root.name}");
+
             _hud.SetCurrentPickUp(_currentItem);
             _currentItemData = _currentItem._itemData;
             _currentItem._player = this.GetComponent<Player>();
@@ -300,7 +332,6 @@ public class Player : characters
         // Volvemos a activar el controlador
         _characterController.enabled = true;
 
-        Debug.Log("Respawn ejecutado: " + transform.position);
     }
     void Update()
     {

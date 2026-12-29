@@ -44,30 +44,35 @@ public abstract class Item : NetworkBehaviour
     }
     public void collected() //Metodo que permite que se recolecte el item.
     {
-      DespawnItem();
-      OnReturnTragetId?.Invoke(tag);
+        DespawnServerRpc();
+        Debug.Log($"El InInventory es: {_inInventory}");
+        //OnReturnTragetId?.Invoke(tag);
     }
 
     [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
 
     public void DespawnServerRpc() 
     {
-        if (!IsOwner) return;
-        NetworkObject.Despawn();//Se destruye el item.
-    }
+        _inInventory = _player.GetItemSaved(); //Tomamos el valor del "_inInventory" proveniente del Player
 
-    private void DespawnItem()
-    {
-      _inInventory = _player.GetItemSaved(); //Tomamos el valor del "_inInventory" proveniente del Player
-      if (_inInventory == true) // Si "_inInventory" es verdadero.
-      {
-          //Debug.Log("Lo has recogido!");
-
-            DespawnServerRpc();
+        if (_inInventory == true) // Si "_inInventory" es verdadero.
+        {
+            NetworkObject.Despawn();//Se destruye el item.
         }
-     // Debug.Log($"Local: {NetworkManager.LocalClientId} | " + $"Owner: {NetworkObject.OwnerClientId} | " + $"IsOwner: {IsOwner}");
     }
 
+    private bool _collected;
+
+    public void CollectedOnServer()
+    {
+        if (!IsServer || _collected) return;
+
+        if (!NetworkObject.IsSpawned) return;
+
+        _collected = true;
+
+        NetworkObject.Despawn(true);
+    }
     public abstract bool ItemAction(NetworkObject PlayerNet);
 }
     

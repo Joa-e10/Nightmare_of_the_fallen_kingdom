@@ -1,5 +1,4 @@
 using Unity.Netcode;
-using UnityEditor;
 using UnityEngine;
 
 public class EquippableItem : Item
@@ -13,6 +12,16 @@ public class EquippableItem : Item
     public override void OnNetworkSpawn()
     {
         _itemPrefab = _itemData._itemPrefab;
+
+       /* Debug.Log(
+    $"EQUIPPABLE SPAWN\n" +
+    $"Nombre: {name}\n" +
+    $"IsServer: {IsServer}\n" +
+    $"IsClient: {IsClient}\n" +
+    $"IsOwner: {IsOwner}\n" +
+    $"IsSpawned: {NetworkObject.IsSpawned}\n" +
+    $"NetworkObjectId: {NetworkObject.NetworkObjectId}"
+);*/
     }
     public override bool ItemAction(NetworkObject PlayerNet)
     {

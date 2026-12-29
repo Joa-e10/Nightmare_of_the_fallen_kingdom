@@ -7,6 +7,19 @@ public class ConsumableItem : Item
     public int _amountUpgrade;
     [SerializeField] private InventoryUI _inventoryUi;
 
+    public override void OnNetworkSpawn()
+    {
+       /* Debug.Log(
+$"CONSUMABLE SPAWN\n" +
+$"Nombre: {name}\n" +
+$"IsServer: {IsServer}\n" +
+$"IsClient: {IsClient}\n" +
+$"IsOwner: {IsOwner}\n" +
+$"IsSpawned: {NetworkObject.IsSpawned}\n" +
+$"NetworkObjectId: {NetworkObject.NetworkObjectId}"
+);*/
+    }
+
     public override bool ItemAction(NetworkObject PlayerNet)
     {
 
