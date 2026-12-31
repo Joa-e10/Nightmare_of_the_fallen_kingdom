@@ -1,17 +1,7 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AI;
 public class EnemyEye : Enemy
 {
-    public override void OnNetworkSpawn()
-    {
-        _agent = GetComponent<NavMeshAgent>();
-        //_playerScript = GetComponent<Player>();//Tomamos el Transform del objeto PLAYER.
-        _agent.speed = _speed;//Cambiamos la velocidad del agente.
-
-        if (!IsOwner) return;
-        _currentHealth.Value = _maxHealth;
-    }
 
     public override void MoveEnemy()
     {

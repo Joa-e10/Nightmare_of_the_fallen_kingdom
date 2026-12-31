@@ -11,14 +11,6 @@ public class EnemyShoot : Enemy
     {
         _agent = GetComponent<NavMeshAgent>();
     }
-    public override void OnNetworkSpawn()
-    {
-        _agent = GetComponent<NavMeshAgent>();
-        _agent.speed = _speed;//Cambiamos la velocidad del agente.
-
-        if (!IsOwner) return;
-        _currentHealth.Value = _maxHealth;
-    }
 
     void Update()
     {

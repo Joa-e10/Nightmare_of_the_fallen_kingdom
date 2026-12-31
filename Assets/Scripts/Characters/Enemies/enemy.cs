@@ -30,6 +30,16 @@ public abstract class Enemy : characters
     protected RaycastHit _hit;
     public LayerMask hitLayer;
 
+    public override void OnNetworkSpawn()
+    {
+        _agent = GetComponent<NavMeshAgent>();
+
+        _agent.speed = _speed;//Cambiamos la velocidad del agente.
+
+        if (!IsOwner) return;
+        _currentHealth.Value = _maxHealth;
+    }
+
     public abstract void MoveEnemy(); //Movimiento del enemigo.
     protected void SetAttacking()
     {

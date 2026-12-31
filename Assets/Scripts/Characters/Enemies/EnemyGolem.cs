@@ -1,18 +1,10 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AI;
 
 public class EnemyGolem : Enemy
 {
     public int limitAttack;
     private int _attackCounter = 0;
-    [SerializeField]private Animator _animator;
-    public override void OnNetworkSpawn()
-    {
-        _agent = GetComponent<NavMeshAgent>();
-        _playerScript = GetComponent<Player>();
-        _agent.speed = _speed;
-    }
     private IEnumerator CooldownBase()
     {
         yield return new WaitForSeconds(2f);
