@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -15,26 +14,25 @@ public class Destructible : NetworkBehaviour, IDamageable
         _currentHealth = _maxHealth;
 
     }
+
+    public override void OnNetworkDespawn()
+    {
+        gameObject.SetActive(false);
+    }
     public void TakeDamage(int amount, NetworkObject playerObject)
     {
         Debug.Log("Tenemos daño en el barril");
-            _currentHealth -= amount; // Se resta el daño de la cantidad de vida actual.
-
-            if (_currentHealth <= 0) // Cuando la vida menor o igual a cero morimos.
-            {
-                DroppingItems();
-                GetComponent<NetworkObject>().Despawn(true);//Se destruye el item.
-            }
+            TakeDamageServerRpc(amount);
     }
 
-    private void DroppingItems() 
+    private void DroppingItems()
     {
         if (_data.typeDrop == DestructibleData.TypeDrop.None)
         {
             foreach (GameObject item in _data.itemsDrop)
             {
                 GameObject itemSpawned = Instantiate(item, transform.position, Quaternion.identity);
-                itemSpawned.GetComponent<NetworkObject>().Spawn(true);//Se destruye el item.
+                itemSpawned.GetComponent<NetworkObject>().Spawn(true);
             }
         }
         else 
@@ -50,6 +48,18 @@ public class Destructible : NetworkBehaviour, IDamageable
                     itemSpawned.GetComponent<NetworkObject>().Spawn(true);
                 }
             }
+        }
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    public void TakeDamageServerRpc(int amount) 
+    {
+        _currentHealth -= amount; // Se resta el daño de la cantidad de vida actual.
+
+        if (_currentHealth <= 0) // Cuando la vida menor o igual a cero morimos.
+        {
+            DroppingItems();
+            NetworkObject.Despawn(false);
         }
     }
 }
